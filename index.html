@@ -390,16 +390,19 @@ nav a.nbrok::before{content:"";width:11px;height:11px;background:var(--amber);bo
     <div class="pic"><img src="a/envelope.jpg" alt="The captain on a rooftop holding up a sealed envelope under the moon" width="1600" height="901" loading="lazy"></div>
     <div class="say">
       <div class="btop"><span class="who">Tetsuo holds</span><span class="live" id="bagLive"><i></i><span>Live</span></span></div>
-      <p class="n" id="n" aria-live="polite">25,000,000<small>$CATSUO</small></p>
-      <p class="pct"><b id="pc">2.5%</b> of the whole supply</p>
+      <p class="n" id="n" aria-live="polite">38,000,000<small>$CATSUO</small></p>
+      <p class="pct"><b id="pc">4%</b> of the whole supply</p>
       <div class="boom" id="boom" aria-hidden="true"><span class="w">ドサッ!</span><span class="p" id="plus">+0</span></div>
     </div>
   </div>
   <div class="box">
-    <h3>His mailbox <span id="cnt">2 deliveries so far</span></h3>
+    <h3>His mailbox <span id="cnt">5 deliveries so far</span></h3>
     <div class="mail" id="mail">
+      <a class="env" href="https://solscan.io/tx/4SLtXAFb3M7jaYFmb44F1FM4YP1SvVs8tbsjiais5Li3M7Yyr7xgCjD1HeazR9WxbTYj5h1EqtSFYyZwexiWjyXZ" target="_blank" rel="noopener"><em class="seal">封</em><b>+6,000,000</b><span><i>22 Dec</i><i>0.6%</i></span></a>
+      <a class="env" href="https://solscan.io/tx/2ju5gDqe2TWa9xpMnXXTtCDsoqoKZMWaeJNL2GaicnwcawYaBVSAD6kMrtC9LFNPVJ7jeDzQ6zLcdVGV1FK76AXL" target="_blank" rel="noopener"><em class="seal">封</em><b>+2,000,000</b><span><i>22 Dec</i><i>0.2%</i></span></a>
+      <a class="env" href="https://solscan.io/tx/5udhJ649Ld3YHFTEw3pHjMMcpLEAb9aicdx7qot7PL2FCK4gaQ7Xgd8XjSmSPiaRDGsE9ruWja3C5f5p3wtccPki" target="_blank" rel="noopener"><em class="seal">封</em><b>+5,000,000</b><span><i>22 Dec</i><i>0.5%</i></span></a>
       <a class="env" href="https://solscan.io/tx/3YZ2vPx6TEMkYkuhccbAsPRJtywywcEKh8VRAtyAh3zeANtkVUF3JgTKjyUA9GB5Kxznpy6tHLscduBnXLeVZUjR" target="_blank" rel="noopener"><em class="seal">封</em><b>+6,000,000</b><span><i>22 Dec</i><i>0.6%</i></span></a>
-      <a class="env" href="https://solscan.io/tx/2btCvoSRzctywsTr1hAyUSpUpNPqWTkYfz7N4i398XAAwSHy6Le3RY7s4cnVqko6dPJKLAToo1UwHDfQTpEQGeKN" target="_blank" rel="noopener"><em class="seal">封</em><b>+19,000,000</b><span><i>22 Dec</i><i>1.9%</i></span></a>
+      <a class="env" href="https://solscan.io/tx/2btCvoSRzctywsTr1hAyUSpUpNPqWTkYfz7N4i398XAAwSHy6Le3RY7s4cnVqko6dPJKLAToo1UwHDfQTpEQGeKN" target="_blank" rel="noopener"><em class="seal">封</em><b>+19,000,000</b><span><i>22 Dec</i><i>2%</i></span></a>
       <div class="slot">Next one lands here</div>
     </div>
     <p class="wal">Wallet <code>FtVq2huUhU33TNmEbmEQb4kwDEfZeU9tFvBgk7mwWnBx</code> <a href="https://solscan.io/account/FtVq2huUhU33TNmEbmEQb4kwDEfZeU9tFvBgk7mwWnBx" target="_blank" rel="noopener">Solscan</a></p>
@@ -802,7 +805,7 @@ tick();setInterval(tick,1000);
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>(function(){
-var S=1e9,bal=25e6,nEl=document.getElementById('n'),pc=document.getElementById('pc'),boom=document.getElementById('boom'),mail=document.getElementById('mail'),cnt=document.getElementById('cnt'),plus=document.getElementById('plus'),live=document.getElementById('bagLive');
+var S=952784409,bal=38e6,nEl=document.getElementById('n'),pc=document.getElementById('pc'),boom=document.getElementById('boom'),mail=document.getElementById('mail'),cnt=document.getElementById('cnt'),plus=document.getElementById('plus'),live=document.getElementById('bagLive');
 if(!nEl)return;
 var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function fmt(v){return Math.round(v).toLocaleString('en-US')}
@@ -827,7 +830,7 @@ function render(d){
  bal=d.balance;known=sigs;store.set('catsuo-bag-seen',sigs);store.set('catsuo-bag-bal',d.balance);
  live.classList.remove('off');live.lastChild.textContent='Live';
 }
-function poll(){if(document.hidden)return;fetch('/api/tetsuo',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){if(!known){live.classList.add('off');live.lastChild.textContent='Last known'}})}
+function poll(){if(document.hidden)return;fetch('/api/tetsuo',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){if(!known){live.classList.add('off');live.lastChild.textContent='Last known'}clearTimeout(rt);rt=setTimeout(poll,7000)})}var rt;
 poll();setInterval(poll,45000);document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 })()
 </script>
@@ -872,7 +875,7 @@ function render(d){
  total=d.totalUsd;known=sigs;store.set('catsuo-vault-seen',sigs);store.set('catsuo-vault-total',d.totalUsd);store.set('catsuo-vault-last',d);
  live.classList.remove('off');live.lastChild.textContent='Live';
 }
-function poll(){if(document.hidden)return;fetch('/api/vault',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){if(!known){var c=store.get('catsuo-vault-last');if(c&&c.assets){try{render(c)}catch(e){}}live.classList.add('off');live.lastChild.textContent='Reconnecting'}})}
+function poll(){if(document.hidden)return;fetch('/api/vault',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){if(!known){var c=store.get('catsuo-vault-last');if(c&&c.assets){try{render(c)}catch(e){}}live.classList.add('off');live.lastChild.textContent='Reconnecting'}clearTimeout(rt);rt=setTimeout(poll,7000)})}var rt;
 poll();setInterval(poll,45000);document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 })()
 </script>
