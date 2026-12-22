@@ -755,7 +755,7 @@ function day(t){return t?new Date(t*1000).toLocaleDateString('en-GB',{day:'numer
 var TAG={rewards:['報酬','Rewards'],marketing:['宣伝','Marketing'],other:['他','Everything else']};
 function row(m,c,isNew){
  var out=c.amount<0,st,what,sub;
- if(out){var t=TAG[m.tag];st=t?t[0]:'出';what=t?t[1]:(c.name?'To '+c.name:'Paid out');sub=c.name?short(c.peer):(c.peer?'to '+short(c.peer):'')}
+ if(out){var t=m.tag&&typeof m.tag==='object'?[m.tag.stamp||'出',m.tag.label]:TAG[m.tag];st=t?t[0]:'出';what=t?t[1]:(c.name?'To '+c.name:'Paid out');sub=c.name?short(c.peer):(c.peer?'to '+short(c.peer):'')}
  else{st='入';what='Stocked up';sub=c.peer?'from '+short(c.peer):''}
  var d=document.createElement('div');d.className='row '+(out?'out':'in')+(isNew?' new':'');
  d.innerHTML='<span class="stp">'+st+'</span><p class="what">'+esc(what)+'<small>'+day(m.time)+(sub?' · '+esc(sub):'')+'</small></p><p class="amt">'+(out?'−':'+')+amt(c.amount,c.mint)+' '+(/^brok$/i.test(c.symbol)?'<span class="sym brok">BROK</span>':c.mint===SOL?'<span class="sym sol">SOL</span>':esc(c.symbol))+'</p><a href="https://solscan.io/tx/'+m.sig+'" target="_blank" rel="noopener">View tx</a>';

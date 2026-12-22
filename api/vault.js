@@ -4,8 +4,10 @@ const VAULT = 'Da6zGSQQExndb7JCgrDy783QV3PZbK4ukDFp78iKCTE4';
 const SOL_MINT = 'So11111111111111111111111111111111111111112';
 const PROGRAMS = ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'];
 const NAMES = { FtVq2huUhU33TNmEbmEQb4kwDEfZeU9tFvBgk7mwWnBx: 'tetsuo' };
-// Optional purpose per transaction signature: 'rewards' | 'marketing' | 'other'
-const TAGS = {};
+// Purpose per transaction signature: 'rewards' | 'marketing' | 'other', or { label, stamp }
+const TAGS = {
+  '3h4H8hN5ShtgF9YPVzjaXZ5CNoi2FTFM29x4EzZ8DbL53QxP9CpqnZM7AJsjUM5cie8Wr3TSAgmKyxc1VtNeMBi5': { label: 'Creative content department', stamp: '作' },
+};
 
 async function rpc(method, params) {
   for (let i = 0; i < 3; i++) {
