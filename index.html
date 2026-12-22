@@ -780,5 +780,109 @@ function poll(){if(document.hidden)return;fetch('/api/vault',{cache:'no-store'})
 poll();setInterval(poll,45000);document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 })()
 </script>
+<script>window.CATSUO_TV_IDLE='https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141818_78d4002c-8ee9-4d09-8c60-e66e82f284b9.mp4';window.CATSUO_TV=[
+{src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141811_6dfe0a60-f2fd-496c-9442-d9e50a9f615a.mp4',lines:["This is Catsuo News. I'm the captain.","Tonight: 32 million $CATSUO landed in the boss's bag.","The mailman says his paws hurt.","I am the mailman."]},
+{src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141901_1c99e048-8e94-4fd1-82bc-f1f567f0c8c6.mp4',lines:["Breaking news. The captain's stash is open.","It's empty. But it's open.","Anything that goes in or out gets stamped.","Nothing leaves without a stamp."]},
+{src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141811_4454d500-5522-4298-a36f-d15dc9a7001a.mp4',lines:["49 million $CATSUO, locked until March.","The key went down the drain.","I checked. It's still down there.","Back to you, me."]},
+{src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141902_4c51e00f-0223-4371-a747-d4634b5cbc2a.mp4',lines:["Brok lives on Bitcoin. I live on the keyboard.","Ask the captain, on catsuo.fun.","Same seed, same answer.","Unlike my mood."]}];</script>
+<style>
+#cnn{position:fixed;right:22px;bottom:22px;z-index:90;width:360px;font-family:var(--body)}
+#cnn .tvset{position:relative;background-color:#fff;background-image:radial-gradient(circle,rgba(10,10,10,.13) 1.1px,transparent 1.5px);background-size:6px 6px;border:4px solid var(--ink);border-radius:22px;padding:14px 14px 12px;box-shadow:7px 7px 0 var(--ink)}
+#cnn .tvant{position:absolute;left:50%;top:-34px;width:90px;height:36px;transform:translateX(-50%);pointer-events:none}
+#cnn .tvant i{position:absolute;bottom:0;width:4px;height:40px;background:var(--ink);transform-origin:bottom center;border-radius:2px}
+#cnn .tvant i:nth-child(1){left:30px;transform:rotate(-32deg)}#cnn .tvant i:nth-child(2){left:56px;transform:rotate(28deg)}
+#cnn .tvant i::after{content:"";position:absolute;top:-6px;left:-3px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+#cnn .tvant b{position:absolute;left:31px;bottom:-4px;width:28px;height:12px;background:var(--ink);border-radius:10px 10px 0 0}
+#cnn .tvscr{position:relative;aspect-ratio:16/9;border:3.5px solid var(--ink);border-radius:16px/22px;overflow:hidden;background:#111}
+#cnn .tvscr video,#cnn .tvscr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08)}
+#cnn .tvscr::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#cnn .tvscr::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 38px rgba(0,0,0,.65),inset 0 0 3px rgba(0,0,0,.8)}
+#cnn .tvair{position:absolute;z-index:6;left:8px;top:8px;display:flex;align-items:center;gap:6px;font:800 10px/1 var(--hand);text-transform:uppercase;background:var(--seal);color:#fff;padding:5px 7px;border:2px solid var(--ink)}
+#cnn .tvair i{width:7px;height:7px;border-radius:50%;background:#fff;animation:tvblink 1.2s steps(1) infinite}
+@keyframes tvblink{50%{opacity:0}}
+#cnn .tvbug{position:absolute;z-index:6;right:8px;top:8px;font:400 10px/1 var(--disp);background:#fff;color:var(--ink);padding:5px 6px;border:2px solid var(--ink)}
+#cnn .tvsub{position:absolute;z-index:6;left:8%;right:8%;bottom:38px;text-align:center;font:800 13px/1.3 var(--hand);color:#fff;text-shadow:0 0 3px #000,2px 2px 0 #000,-1px -1px 0 #000;opacity:0;transition:opacity .15s}
+#cnn .tvsub.on{opacity:1}
+#cnn .tvlow{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;height:26px;border-top:2.5px solid var(--ink);background:#fff;overflow:hidden}
+#cnn .tvlow b{flex:0 0 auto;display:flex;align-items:center;font:400 11px/1 var(--disp);background:var(--ink);color:#fff;padding:0 8px}
+#cnn .tvlow b em{font-style:normal;color:var(--amber);margin-left:5px}
+#cnn .tvtick{flex:1;position:relative;overflow:hidden}
+#cnn .tvtick span{position:absolute;left:0;top:50%;transform:translateY(-50%);white-space:nowrap;font:700 12px/1 var(--body);color:var(--ink);will-change:transform}
+#cnn .tvtick span i{font-style:normal;color:var(--seal);font-weight:900;margin:0 10px}
+#cnn .tvctl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+#cnn .tvname{font:400 13px/1 var(--disp)}#cnn .tvname small{font:400 10px/1 var(--disp);color:var(--grey);margin-left:6px}
+#cnn .tvbtns{display:flex;gap:7px}
+#cnn button{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;font:800 13px/1 var(--hand);padding:0;box-shadow:2px 2px 0 var(--ink)}
+#cnn button:hover{background:var(--ink);color:#fff}
+#cnn button:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+#cnn button svg{width:16px;height:16px}
+#cnn .tvfeet{position:absolute;bottom:-12px;width:26px;height:10px;background:var(--ink);border-radius:0 0 6px 6px}
+#cnn .tvfeet.l{left:40px}#cnn .tvfeet.r{right:40px}
+#cnn .tvnew{position:absolute;z-index:7;right:-10px;top:-12px;font:400 12px/1 var(--disp);background:var(--seal);color:#fff;padding:6px 8px;border:2.5px solid var(--ink);transform:rotate(8deg);display:none}
+#cnn.big{width:min(640px,calc(100vw - 44px))}
+#cnn.big .tvsub{font-size:20px;bottom:50px}#cnn.big .tvlow{height:34px}#cnn.big .tvtick span{font-size:15px}#cnn.big .tvlow b{font-size:14px}
+#cnn.min .tvset{display:none}
+#cnnopen{position:fixed;right:22px;bottom:22px;z-index:90;display:none;align-items:center;gap:8px;font:400 13px/1 var(--disp);background:#fff;border:3.5px solid var(--ink);border-radius:999px;padding:10px 14px 10px 10px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;color:var(--ink)}
+#cnnopen i{width:10px;height:10px;border-radius:50%;background:var(--seal);animation:tvblink 1.2s steps(1) infinite}
+#cnn.min+#cnnopen:not([hidden]){display:flex}
+@media(max-width:700px){#cnn{width:230px;right:12px;bottom:12px}#cnn .tvset{padding:9px;border-radius:16px}#cnn .tvctl{margin-top:7px}#cnn .tvname small{display:none}#cnn button{width:30px;height:30px}#cnn .tvsub{font-size:11px;bottom:30px}#cnn .tvlow{height:22px}#cnn .tvtick span{font-size:10px}#cnn .tvlow b{font-size:9px}#cnn.big{width:calc(100vw - 24px)}}
+@media(prefers-reduced-motion:reduce){#cnn .tvair i,#cnnopen i{animation:none}}
+</style>
+<aside id="cnn" hidden aria-label="Catsuo News, the captain's TV">
+ <div class="tvset">
+  <div class="tvant" aria-hidden="true"><i></i><i></i><b></b></div>
+  <span class="tvnew" id="tvNew">NEW</span>
+  <div class="tvscr">
+   <video id="tvV" muted playsinline preload="metadata" poster="a/tv/desk.jpg"></video>
+   <span class="tvair"><i></i>On air</span><span class="tvbug">ネコTV</span>
+   <p class="tvsub" id="tvSub" aria-live="polite"></p>
+   <div class="tvlow"><b>CATSUO<em>NEWS</em></b><div class="tvtick"><span id="tvT"></span></div></div>
+  </div>
+  <div class="tvctl">
+   <span class="tvname">Catsuo News<small>with the captain</small></span>
+   <div class="tvbtns">
+    <button type="button" id="tvSnd" aria-label="Sound on" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="tvSndX" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <button type="button" id="tvBig" aria-label="Bigger screen" title="Bigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+    <button type="button" id="tvMin" aria-label="Turn the TV off" title="Off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+   </div>
+  </div>
+  <span class="tvfeet l"></span><span class="tvfeet r"></span>
+ </div>
+</aside>
+<button type="button" id="cnnopen" hidden aria-label="Turn on Catsuo News"><i></i>Catsuo News</button>
+<script>(function(){
+var cnn=document.getElementById('cnn');if(!cnn)return;if(!/[?&]tv=1/.test(location.search))return;cnn.hidden=false;document.getElementById('cnnopen').hidden=false;
+var v=document.getElementById('tvV'),sub=document.getElementById('tvSub'),tk=document.getElementById('tvT'),snd=document.getElementById('tvSnd');
+var EP=(window.CATSUO_TV||[]).map(function(e){return {src:e.src,lines:e.lines,lead:1.0,tail:1.6}});var IDLE=window.CATSUO_TV_IDLE||'a/tv/idle.mp4';
+var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,x){try{localStorage.setItem(k,x)}catch(e){}}};
+var jokes=['Captain still on the keyboard','Bags are being carried, not checked','Nothing leaves without a stamp','Hat me: crew wears the hat','Brok lives on Bitcoin. The captain lives on the desk','Weather: ink, with a chance of ドン'];
+var live=[];
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function buildTick(){var items=live.concat(jokes);var h='';items.forEach(function(x){h+='<i>●</i>'+x});tk.innerHTML=h+h;tx=0}
+var tx=0,last=0;(function crawl(t){var w=tk.scrollWidth/2;if(last&&w){tx-=(t-last)*.045;if(-tx>=w)tx+=w;tk.style.transform='translateY(-50%) translateX('+tx+'px)'}last=t;requestAnimationFrame(crawl)})(0);
+function pull(){Promise.all([fetch('/api/tetsuo').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('/api/vault').then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){live=[];
+ if(a[0]&&a[0].balance!=null)live.push('BREAKING: boss\u2019s bag at '+fmt(a[0].balance)+' $CATSUO');
+ if(a[1]&&a[1].totalUsd!=null)live.push(a[1].totalUsd>0?'Stash: $'+fmt(a[1].totalUsd)+' in the vault':'Stash: empty, captain suspicious');
+ var d=Math.max(0,Math.ceil((Date.UTC(2027,2,3,8)-Date.now())/864e5));live.push('Lock: '+d+' days until the key comes back up');
+ buildTick()})}
+buildTick();pull();setInterval(pull,90000);
+// playback: idle loop, then an episode every ~20s
+var mode='idle',ep=st.get('cnn-ep')|0,timer;
+function playIdle(){mode='idle';sub.classList.remove('on');v.loop=true;v.muted=true;if(v.getAttribute('src')!==IDLE)v.src=IDLE;v.play().catch(function(){});clearTimeout(timer);timer=setTimeout(playEp,EP.length?16000:1e9)}
+function playEp(){if(!EP.length||document.hidden){timer=setTimeout(playEp,8000);return}var e=EP[ep%EP.length];ep++;st.set('cnn-ep',ep);mode='ep';v.loop=false;v.src=e.src;v.muted=!soundOn;v.play().catch(function(){v.muted=true;v.play().catch(function(){})});cur=e}
+var cur=null,soundOn=false;
+function timeSubs(e,d){if(e.subs)return;var a=e.lead||.9,b=Math.max(a+1,d-(e.tail||1.7)),tot=0;e.lines.forEach(function(x){tot+=x.length+8});var t=a;e.subs=e.lines.map(function(x){var w=(b-a)*(x.length+8)/tot,c=[t,t+w,x];t+=w;return c})}
+v.addEventListener('loadedmetadata',function(){if(mode==='ep'&&cur&&isFinite(v.duration))timeSubs(cur,v.duration)});
+v.addEventListener('timeupdate',function(){if(mode!=='ep'||!cur||!cur.subs)return;var t=v.currentTime,s='';cur.subs.forEach(function(c){if(t>=c[0]&&t<c[1])s=c[2]});sub.textContent=s;sub.classList.toggle('on',!!s)});
+v.addEventListener('ended',function(){if(mode==='ep')playIdle()});
+v.addEventListener('error',function(){if(mode==='ep')playIdle()});
+snd.addEventListener('click',function(){soundOn=!soundOn;v.muted=!(soundOn&&mode==='ep');document.getElementById('tvSndX').style.display=soundOn?'none':'';snd.setAttribute('aria-label',soundOn?'Sound off':'Sound on');if(soundOn&&mode==='idle'){clearTimeout(timer);playEp()}});
+document.getElementById('tvBig').addEventListener('click',function(){cnn.classList.toggle('big')});
+document.getElementById('tvMin').addEventListener('click',function(){cnn.classList.add('min');v.pause();st.set('cnn-off','1')});
+document.getElementById('cnnopen').addEventListener('click',function(){cnn.classList.remove('min');st.set('cnn-off','');playIdle()});
+var seen=st.get('cnn-seen')|0;if(EP.length>seen){document.getElementById('tvNew').style.display='block';st.set('cnn-seen',EP.length)}
+if(st.get('cnn-off')==='1'){cnn.classList.add('min')}else playIdle();
+})()</script>
+
 </body>
 </html>
