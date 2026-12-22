@@ -488,13 +488,13 @@ nav a.nbrok::before{content:"";width:11px;height:11px;background:var(--amber);bo
     <div class="meter">
       <div class="btop"><span class="lbl">In the stash</span><span class="live2" id="vLive"><i></i><span>Live</span></span></div>
       <p class="n" id="vn" aria-live="polite">$0<small>worth right now</small></p>
-      <ul class="drawers" id="drawers"><li class="none">Empty for now. The first stack lands soon.</li></ul>
+      <ul class="drawers" id="drawers"><li class="none">Opening the vault…</li></ul>
       <div class="for"><p>What it's for</p><div class="hanko"><span><em>報酬</em>Rewards</span><span><em>宣伝</em>Marketing</span><span><em>他</em>Everything else</span></div></div>
       <div class="sums"><div><b id="vcnt">0</b><span>payouts</span></div><div><b id="vlast">None yet</b><span>last move</span></div></div>
     </div>
     <div class="ledger">
       <h3>The logbook <span>Every move in and out</span></h3>
-      <div id="rows"><p class="empty">Nothing in or out yet. The first move gets stamped here.</p></div>
+      <div id="rows"><p class="empty">Reading the logbook…</p></div>
       <p class="wal2">Vault <code>Da6zGSQQExndb7JCgrDy783QV3PZbK4ukDFp78iKCTE4</code> <a href="https://solscan.io/account/Da6zGSQQExndb7JCgrDy783QV3PZbK4ukDFp78iKCTE4" target="_blank" rel="noopener">Solscan</a></p>
     </div>
   </div>
@@ -762,12 +762,12 @@ function clank(txt){var c=document.getElementById('clank');document.getElementBy
 function render(d){
  if(!d||!d.assets)throw 0;
  var assets=d.assets.filter(function(a){return a.amount>0});
- dr.innerHTML=assets.length?assets.map(function(a){return '<li'+(/^brok$/i.test(a.symbol)?' class="brok"':'')+'><span class="tk'+(a.mint===SOL?' sol':'')+(/^brok$/i.test(a.symbol)?' brok':'')+'">'+esc(a.symbol)+'</span><b>'+amt(a.amount,a.mint)+'</b><em>'+(a.usd!=null?usd(a.usd):'')+'</em></li>'}).join(''):'<li class="none">Empty for now. The first stack lands soon.</li>';
+ dr.innerHTML=assets.length?assets.map(function(a){return '<li'+(/^brok$/i.test(a.symbol)?' class="brok"':'')+'><span class="tk'+(a.mint===SOL?' sol':'')+(/^brok$/i.test(a.symbol)?' brok':'')+'">'+esc(a.symbol)+'</span><b>'+amt(a.amount,a.mint)+'</b><em>'+(a.usd!=null?usd(a.usd):'')+'</em></li>'}).join(''):'<li class="none">Opening the vault…</li>';
  var moves=d.moves||[],sigs=moves.map(function(m){return m.sig}),seen=known||store.get('catsuo-vault-seen');
  var fresh=seen?moves.filter(function(m){return seen.indexOf(m.sig)<0}):[];
  rows.innerHTML='';
  moves.forEach(function(m){m.changes.forEach(function(c){rows.appendChild(row(m,c,fresh.indexOf(m)>=0))})});
- if(!moves.length)rows.innerHTML='<p class="empty">Nothing in or out yet. The first move gets stamped here.</p>';
+ if(!moves.length)rows.innerHTML='<p class="empty">Reading the logbook…</p>';
  var pays=moves.filter(function(m){return m.changes.some(function(c){return c.amount<0})}).length;
  document.getElementById('vcnt').textContent=pays;document.getElementById('vlast').textContent=moves.length?day(moves[0].time):'None yet';
  var prev=total!=null?total:store.get('catsuo-vault-total');
@@ -782,7 +782,6 @@ poll();setInterval(poll,45000);document.addEventListener('visibilitychange',func
 </script>
 <script>window.CATSUO_TV_IDLE='https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141818_78d4002c-8ee9-4d09-8c60-e66e82f284b9.mp4';window.CATSUO_TV=[
 {src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141811_6dfe0a60-f2fd-496c-9442-d9e50a9f615a.mp4',lines:["This is Catsuo News. I'm the captain.","Tonight: 32 million $CATSUO landed in the boss's bag.","The mailman says his paws hurt.","I am the mailman."]},
-{src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141901_1c99e048-8e94-4fd1-82bc-f1f567f0c8c6.mp4',lines:["Breaking news. The captain's stash is open.","It's empty. But it's open.","Anything that goes in or out gets stamped.","Nothing leaves without a stamp."]},
 {src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141811_4454d500-5522-4298-a36f-d15dc9a7001a.mp4',lines:["49 million $CATSUO, locked until March.","The key went down the drain.","I checked. It's still down there.","Back to you, me."]},
 {src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141902_4c51e00f-0223-4371-a747-d4634b5cbc2a.mp4',lines:["Brok lives on Bitcoin. I live on the keyboard.","Ask the captain, on catsuo.fun.","Same seed, same answer.","Unlike my mood."]}];</script>
 <style>
@@ -862,13 +861,13 @@ function buildTick(){var items=live.concat(jokes);var h='';items.forEach(functio
 var tx=0,last=0;(function crawl(t){var w=tk.scrollWidth/2;if(last&&w){tx-=(t-last)*.045;if(-tx>=w)tx+=w;tk.style.transform='translateY(-50%) translateX('+tx+'px)'}last=t;requestAnimationFrame(crawl)})(0);
 function pull(){Promise.all([fetch('/api/tetsuo').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('/api/vault').then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){live=[];
  if(a[0]&&a[0].balance!=null)live.push('BREAKING: boss\u2019s bag at '+fmt(a[0].balance)+' $CATSUO');
- if(a[1]&&a[1].totalUsd!=null)live.push(a[1].totalUsd>0?'Stash: $'+fmt(a[1].totalUsd)+' in the vault':'Stash: empty, captain suspicious');
+ if(a[1]&&a[1].totalUsd!=null)if(a[1].totalUsd>0)live.push('Stash: $'+fmt(a[1].totalUsd)+' in the vault, every move stamped');
  var d=Math.max(0,Math.ceil((Date.UTC(2027,2,3,8)-Date.now())/864e5));live.push('Lock: '+d+' days until the key comes back up');
  buildTick()})}
 buildTick();pull();setInterval(pull,90000);
 // playback: idle loop, then an episode every ~20s
 var mode='idle',ep=st.get('cnn-ep')|0,timer;
-function playIdle(){mode='idle';sub.classList.remove('on');v.loop=true;v.muted=true;if(v.getAttribute('src')!==IDLE)v.src=IDLE;v.play().catch(function(){});clearTimeout(timer);timer=setTimeout(playEp,EP.length?16000:1e9)}
+function playIdle(){mode='idle';sub.classList.remove('on');v.loop=true;v.muted=true;if(v.getAttribute('src')!==IDLE)v.src=IDLE;v.play().catch(function(){});clearTimeout(timer);timer=setTimeout(playEp,EP.length?4000:1e9)}
 function playEp(){if(!EP.length||document.hidden){timer=setTimeout(playEp,8000);return}var e=EP[ep%EP.length];ep++;st.set('cnn-ep',ep);mode='ep';v.loop=false;v.src=e.src;v.muted=!soundOn;v.play().catch(function(){v.muted=true;v.play().catch(function(){})});cur=e}
 var cur=null,soundOn=false;
 function timeSubs(e,d){if(e.subs)return;var a=e.lead||.9,b=Math.max(a+1,d-(e.tail||1.7)),tot=0;e.lines.forEach(function(x){tot+=x.length+8});var t=a;e.subs=e.lines.map(function(x){var w=(b-a)*(x.length+8)/tot,c=[t,t+w,x];t+=w;return c})}
