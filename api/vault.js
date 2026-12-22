@@ -82,11 +82,10 @@ module.exports = async (req, res) => {
     const mintSet = [...new Set([SOL_MINT, ...Object.keys(held), ...moves.flatMap(m => m.changes.map(c => c.mint))])];
     const px = await prices(mintSet);
     const sym = m => m === SOL_MINT ? 'SOL' : (px[m] && px[m].symbol) || m.slice(0, 4) + '…';
-    const assets = [{ mint: SOL_MINT, symbol: 'SOL', amount: bal / 1e9 }, ...Object.entries(held).filter(([m]) => m !== SOL_MINT)
+    const assets = [{ mint: SOL_MINT, symbol: 'SOL', amount: bal.value / 1e9 + (held[SOL_MINT] || 0) }, ...Object.entries(held).filter(([m]) => m !== SOL_MINT)
       .map(([m, amount]) => ({ mint: m, symbol: sym(m), amount }))]
       .map(a => ({ ...a, usd: px[a.mint] ? a.amount * px[a.mint].price : null }))
       .sort((a, b) => (b.usd || 0) - (a.usd || 0));
-    const wsol = held[SOL_MINT]; if (wsol) { assets[assets.findIndex(a => a.mint === SOL_MINT)].amount += wsol; }
     moves.forEach(m => m.changes.forEach(c => { c.symbol = sym(c.mint); c.name = c.peer && NAMES[c.peer] || null; }));
 
     res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=600');
