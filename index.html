@@ -432,6 +432,11 @@ nav a.nbrok::before{content:"";width:11px;height:11px;background:var(--amber);bo
 .drawers li::after{content:"";position:absolute}
 .drawers .tk{font:400 13px/1 var(--disp);background:var(--ink);color:#fff;padding:7px 8px;min-width:56px;text-align:center}
 .drawers .tk.sol{background:#9945ff;color:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.row.swap .stp{color:var(--ink);border-color:var(--ink);background:#fff}
+.row.swap .amt{color:var(--ink);font-size:clamp(15px,1.5vw,19px)}
+.row.swap .amt .o{color:var(--seal)}
+.row.swap .amt .ar{color:var(--grey);margin:0 4px}
+@media(max-width:600px){.row.swap .amt{grid-column:2/-1;white-space:normal;text-align:left;font-size:16px;line-height:1.5}.row.swap .amt span{white-space:nowrap}}
 .row .sym.sol{background:#9945ff;color:#fff;padding:2px 6px;border:2px solid var(--ink);font-size:.8em;vertical-align:.1em}
 .drawers .tk.brok{background:var(--amber);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .row .sym.brok{background:var(--amber);color:var(--ink);padding:2px 6px;border:2px solid var(--ink);font-size:.8em;vertical-align:.1em}
@@ -755,28 +760,31 @@ function row(m,c,isNew){
  var d=document.createElement('div');d.className='row '+(out?'out':'in')+(isNew?' new':'');
  d.innerHTML='<span class="stp">'+st+'</span><p class="what">'+esc(what)+'<small>'+day(m.time)+(sub?' · '+esc(sub):'')+'</small></p><p class="amt">'+(out?'−':'+')+amt(c.amount,c.mint)+' '+(/^brok$/i.test(c.symbol)?'<span class="sym brok">BROK</span>':c.mint===SOL?'<span class="sym sol">SOL</span>':esc(c.symbol))+'</p><a href="https://solscan.io/tx/'+m.sig+'" target="_blank" rel="noopener">View tx</a>';
  return d}
+function sym(c){return /^brok$/i.test(c.symbol)?'<span class="sym brok">BROK</span>':c.mint===SOL?'<span class="sym sol">SOL</span>':esc(c.symbol)}
+function swapRow(m,o,i,isNew){var d=document.createElement('div');d.className='row swap'+(isNew?' new':'');
+ d.innerHTML='<span class="stp">換</span><p class="what">Swapped<small>'+day(m.time)+'</small></p><p class="amt"><span class="o">−'+amt(o.amount,o.mint)+' '+sym(o)+'</span> <span class="ar">→</span> <span class="i">+'+amt(i.amount,i.mint)+' '+sym(i)+'</span></p><a href="https://solscan.io/tx/'+m.sig+'" target="_blank" rel="noopener">View tx</a>';return d}
 var known=null,total=null;
 function countTo(from,to){var t0=performance.now();(function s(t){var q=Math.min(1,(t-t0)/1300);q=1-Math.pow(1-q,3);vn.firstChild.nodeValue=usd(from+(to-from)*q);if(q<1)requestAnimationFrame(s)})(t0)}
 function clank(txt){var c=document.getElementById('clank');document.getElementById('minus').textContent=txt;c.classList.remove('go');void c.offsetWidth;c.classList.add('go');
  var a=document.getElementById('vart');a.classList.remove('jolt');void a.offsetWidth;a.classList.add('jolt');vn.classList.remove('tick');void vn.offsetWidth;vn.classList.add('tick')}
 function render(d){
  if(!d||!d.assets)throw 0;
- var assets=d.assets.filter(function(a){return a.amount>0});
+ var assets=d.assets.filter(function(a){return a.amount>0&&(a.usd==null||a.usd>=0.01)});
  dr.innerHTML=assets.length?assets.map(function(a){return '<li'+(/^brok$/i.test(a.symbol)?' class="brok"':'')+'><span class="tk'+(a.mint===SOL?' sol':'')+(/^brok$/i.test(a.symbol)?' brok':'')+'">'+esc(a.symbol)+'</span><b>'+amt(a.amount,a.mint)+'</b><em>'+(a.usd!=null?usd(a.usd):'')+'</em></li>'}).join(''):'<li class="none">Opening the vault…</li>';
- var moves=d.moves||[],sigs=moves.map(function(m){return m.sig}),seen=known||store.get('catsuo-vault-seen');
+ var dust=function(c){return /^(USDC|USDT)$/i.test(c.symbol)?Math.abs(c.amount)<0.01:Math.abs(c.amount)<1e-6};var moves=(d.moves||[]).map(function(m){return {sig:m.sig,time:m.time,tag:m.tag,changes:m.changes.filter(function(c){return !dust(c)})}}).filter(function(m){return m.changes.length}),sigs=moves.map(function(m){return m.sig}),seen=known||store.get('catsuo-vault-seen');
  var fresh=seen?moves.filter(function(m){return seen.indexOf(m.sig)<0}):[];
  rows.innerHTML='';
- moves.forEach(function(m){m.changes.forEach(function(c){rows.appendChild(row(m,c,fresh.indexOf(m)>=0))})});
+ moves.forEach(function(m){var isNew=fresh.indexOf(m)>=0,o=m.changes.filter(function(c){return c.amount<0}),i=m.changes.filter(function(c){return c.amount>0});if(o.length===1&&i.length>=1&&i[0].mint!==o[0].mint){rows.appendChild(swapRow(m,o[0],i[0],isNew))}else m.changes.forEach(function(c){rows.appendChild(row(m,c,isNew))})});
  if(!moves.length)rows.innerHTML='<p class="empty">Reading the logbook…</p>';
- var pays=moves.filter(function(m){return m.changes.some(function(c){return c.amount<0})}).length;
+ var pays=moves.filter(function(m){var o=m.changes.filter(function(c){return c.amount<0}),i=m.changes.filter(function(c){return c.amount>0});return o.length&&!(o.length===1&&i.length&&i[0].mint!==o[0].mint)}).length;
  document.getElementById('vcnt').textContent=pays;document.getElementById('vlast').textContent=moves.length?day(moves[0].time):'None yet';
  var prev=total!=null?total:store.get('catsuo-vault-total');
  if(fresh.length&&typeof prev==='number'){var c=fresh[0].changes[0];countTo(prev,d.totalUsd);clank((c.amount<0?'−':'+')+amt(c.amount,c.mint)+' '+c.symbol)}
  else vn.firstChild.nodeValue=usd(d.totalUsd);
- total=d.totalUsd;known=sigs;store.set('catsuo-vault-seen',sigs);store.set('catsuo-vault-total',d.totalUsd);
+ total=d.totalUsd;known=sigs;store.set('catsuo-vault-seen',sigs);store.set('catsuo-vault-total',d.totalUsd);store.set('catsuo-vault-last',d);
  live.classList.remove('off');live.lastChild.textContent='Live';
 }
-function poll(){if(document.hidden)return;fetch('/api/vault',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){if(!known){live.classList.add('off');live.lastChild.textContent='Reconnecting'}})}
+function poll(){if(document.hidden)return;fetch('/api/vault',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){if(!known){var c=store.get('catsuo-vault-last');if(c&&c.assets){try{render(c)}catch(e){}}live.classList.add('off');live.lastChild.textContent='Reconnecting'}})}
 poll();setInterval(poll,45000);document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 })()
 </script>

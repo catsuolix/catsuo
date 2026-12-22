@@ -47,7 +47,7 @@ module.exports = async (req, res) => {
     const moves = [];
     for (let i = 0; i < sigs.length; i += 4) {
       const txs = await Promise.all(sigs.slice(i, i + 4).map(s =>
-        rpc('getTransaction', [s.signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }])));
+        rpc('getTransaction', [s.signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]).catch(() => null)));
       txs.forEach((tx, k) => {
         if (!tx || !tx.meta) return;
         const sig = sigs[i + k].signature, keys = tx.transaction.message.accountKeys.map(a => a.pubkey || a);
