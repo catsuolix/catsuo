@@ -527,7 +527,7 @@ nav a.nbrok::before{content:"";width:11px;height:11px;background:var(--amber);bo
 .dropm .ask{background:#fff;border:var(--line) solid var(--ink);padding:var(--s3) var(--s4);font:700 15px/1.5 var(--body)}
 .dropm .ask b{display:block;font:400 21px/1.15 var(--disp);margin-bottom:6px}
 .dropm img{max-height:290px;max-width:calc(100% - 40px);width:auto;border:var(--line) solid var(--ink);position:relative}
-.dropm.has .ask{display:none}
+.dropm.has .ask,.dropm img[hidden]{display:none}
 .sendf{padding:var(--s4);display:flex;flex-direction:column;justify-content:center;gap:var(--s3)}
 .sendf h3{font-size:clamp(24px,2.6vw,34px)}
 .sendf p{font-size:16px;color:#d6d3ca;max-width:56ch}
@@ -966,9 +966,9 @@ var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}
 var jokes=['Captain still on the keyboard','Bags are being carried, not checked','Nothing leaves without a stamp','Hat me: crew wears the hat','Brok lives on Bitcoin. The captain lives on the desk','Weather: ink, with a chance of ドン'];
 var live=[];
 function fmt(n){return Math.round(n).toLocaleString('en-US')}
-function buildTick(){var items=live.concat(jokes);var h='';items.forEach(function(x){h+='<i>●</i>'+x});if(tk.innerHTML===h+h)return;tk.innerHTML=h+h;rw=0;roll()}
+function buildTick(){var items=live.concat(jokes);var h='';items.forEach(function(x){h+='<i>●</i>'+x});if(tk.innerHTML===h+h)return;tk.innerHTML=h+h;roll()}
 var run=null,rw=0;
-function roll(){var w=tk.scrollWidth/2;if(!w||(run&&w===rw))return;var p=run&&run.currentTime?(run.currentTime*.045)%rw:0;if(run)run.cancel();rw=w;run=tk.animate([{transform:'translateY(-50%) translateX(0)'},{transform:'translateY(-50%) translateX('+(-w)+'px)'}],{duration:w/.045,iterations:Infinity});run.currentTime=Math.min(p,w)/.045}
+function roll(){var w=tk.scrollWidth/2;if(!w||(run&&w===rw))return;var p=run&&rw&&run.currentTime?(run.currentTime*.045)%rw:0;if(run)run.cancel();rw=w;run=tk.animate([{transform:'translateY(-50%) translateX(0)'},{transform:'translateY(-50%) translateX('+(-w)+'px)'}],{duration:w/.045,iterations:Infinity});run.currentTime=Math.min(p,w)/.045}
 if(window.ResizeObserver)new ResizeObserver(roll).observe(tk);
 function pull(){Promise.all([fetch('/api/tetsuo').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch('/api/vault').then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){live=[];
  if(a[0]&&a[0].balance!=null)live.push('BREAKING: boss\u2019s bag at '+fmt(a[0].balance)+' $CATSUO');
