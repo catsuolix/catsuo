@@ -867,7 +867,7 @@ poll();setInterval(poll,45000);document.addEventListener('visibilitychange',func
 </aside>
 <button type="button" id="cnnopen" hidden aria-label="Turn on Catsuo News"><i></i>Catsuo News</button>
 <script>(function(){
-var cnn=document.getElementById('cnn');if(!cnn)return;if(!/[?&]tv=1/.test(location.search))return;cnn.hidden=false;document.getElementById('cnnopen').hidden=false;
+var cnn=document.getElementById('cnn');if(!cnn)return;cnn.hidden=false;document.getElementById('cnnopen').hidden=false;
 var sub=document.getElementById('tvSub'),tk=document.getElementById('tvT'),snd=document.getElementById('tvSnd');
 var EP=(window.CATSUO_TV||[]).map(function(e){return {src:e.src,lines:e.lines,subs:e.subs,end:e.end,lead:0,tail:.3}});var IDLE=window.CATSUO_TV_IDLE||'a/tv/idle.mp4';
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,x){try{localStorage.setItem(k,x)}catch(e){}}};
