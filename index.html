@@ -76,6 +76,7 @@ section{padding-block:var(--sec)}
 @media(max-width:600px){.head .no{display:none}.head{grid-template-columns:auto minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="a/motion.css">
 </head>
 <body>
 
@@ -95,7 +96,7 @@ section{padding-block:var(--sec)}
 <header class="top">
   <div class="wrap">
     <a class="mark" href="#top"><b>CAPTAIN CATSUO</b><span>キャプテン・キャツオ</span></a>
-    <nav aria-label="Sections"><a href="#captain">The captain</a><a href="#brok" class="nbrok">Brok</a><a href="#hat">Hat me</a><a href="#lock">The lock</a><a href="#boss">Tetsuo's bag</a><a href="#stash">The stash</a><a href="#buy">How to buy</a></nav>
+    <nav aria-label="Sections"><a href="#captain">The captain</a><a href="#brok" class="nbrok">Brok</a><a href="#hat">Hat me</a><a href="#lock">The lock</a><a href="#boss">Tetsuo's bag</a><a href="#stash">The stash</a><a href="#memes">Memes</a><a href="#buy">How to buy</a></nav>
     <a class="btn" href="https://pump.fun/coin/PdLWWoGtoATNptyjCKuWn38PByaaJPvZ3pzx8aZpump" target="_blank" rel="noopener">Buy $CATSUO</a>
   </div>
 </header>
@@ -506,6 +507,93 @@ nav a.nbrok::before{content:"";width:11px;height:11px;background:var(--amber);bo
 </section>
 
 <style>
+#memes{padding-top:0}
+.wall{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.wall button{display:block;width:100%;padding:0;border:var(--line) solid var(--ink);background:#fff;cursor:pointer;aspect-ratio:13/15;position:relative;overflow:hidden;transition:box-shadow .15s,transform .15s}
+.wall button:hover{box-shadow:6px 6px 0 var(--ink);transform:translate(-3px,-3px)}
+.wall img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.wall .by{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font:700 13px/1 var(--body);padding:8px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.more{margin-top:var(--s3)}
+.more[hidden]{display:none}
+.send{margin-top:var(--s5);border:var(--line) solid var(--ink);background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.dropm{position:relative;display:grid;place-items:center;text-align:center;min-height:300px;background-color:var(--paper-2);background-image:radial-gradient(circle,rgba(10,10,10,.2) 1.2px,transparent 1.6px);background-size:7px 7px;color:var(--ink);cursor:pointer;padding:var(--s3)}
+.dropm::before{content:"";position:absolute;inset:14px;border:3px dashed var(--ink);pointer-events:none}
+.dropm.over{background-color:var(--amber)}
+.dropm input{position:absolute;width:1px;height:1px;opacity:0}
+.dropm:focus-within{outline:3px solid var(--seal);outline-offset:3px}
+.dropm .ask{background:#fff;border:var(--line) solid var(--ink);padding:var(--s3) var(--s4);font:700 15px/1.5 var(--body)}
+.dropm .ask b{display:block;font:400 21px/1.15 var(--disp);margin-bottom:6px}
+.dropm img{max-height:290px;max-width:calc(100% - 40px);width:auto;border:var(--line) solid var(--ink);position:relative}
+.dropm.has .ask{display:none}
+.sendf{padding:var(--s4);display:flex;flex-direction:column;justify-content:center;gap:var(--s3)}
+.sendf h3{font-size:clamp(24px,2.6vw,34px)}
+.sendf p{font-size:16px;color:#d6d3ca;max-width:56ch}
+.sendf label.h{font:700 15px/1 var(--body);display:block;margin-bottom:var(--s1)}
+.sendf .hd{display:flex;gap:var(--s2);flex-wrap:wrap}
+.sendf .at{flex:1 1 220px;display:flex;align-items:center;background:#fff;color:var(--ink);border:var(--line) solid #fff;padding-left:14px;font:700 17px var(--body)}
+.sendf .at:focus-within{border-color:var(--amber)}
+.sendf input[type=text]{flex:1;border:0;background:none;color:inherit;font:inherit;min-height:46px;padding:0 10px 0 2px;outline:none}
+.mo .sendf .btn,.sendf .btn{--b:#fff;--c:var(--ink);--h:var(--amber);--hc:var(--ink);background:#fff;color:var(--ink);border-color:#fff}
+.sendf .btn[disabled]{opacity:.45;pointer-events:none}
+.sendf .fine{font-size:14px;color:#a9a69d}
+.sendf .msg{font:800 16px/1.4 var(--hand);color:var(--amber);min-height:1.4em}
+.sendf .msg.bad{color:#ff8d86}
+#lb{border:var(--line) solid var(--ink);padding:0;background:#fff;color:var(--ink);max-width:min(94vw,720px);max-height:94vh;overflow:auto}
+#lb::backdrop{background:rgba(10,10,10,.86)}
+#lb img{width:auto;max-width:100%;max-height:74vh;margin:0 auto}
+#lb .bar{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;padding:var(--s3);border-top:var(--line) solid var(--ink)}
+#lb .bar span{margin-right:auto;font:700 15px/1.3 var(--body)}
+#lb .btn{min-height:44px;padding:0 var(--s3);font-size:15px}
+@media(max-width:1000px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.send{grid-template-columns:1fr}.dropm{min-height:230px}}
+nav a.nbrok::before{flex:none}
+@media(max-width:1330px){.top .mark span{display:none}}
+</style>
+<section id="memes" class="wrap" aria-labelledby="h-memes">
+  <div class="head"><span class="tab" aria-hidden="true">番外編</span><div><h2 id="h-memes">The meme wall</h2><p>Made by the crew. Send yours in, and the captain picks what goes up.</p></div><span class="no" aria-hidden="true">Bonus chapter</span></div>
+  <ul class="wall" id="wall"></ul>
+  <button class="btn ghost more" type="button" id="wmore" hidden>Show all memes</button>
+  <form class="send" id="sendm">
+    <label class="dropm" id="dropm"><input type="file" id="mfile" accept="image/png,image/jpeg,image/webp,image/gif"><span class="ask"><b>Drop your meme here</b>or tap to pick a picture</span><img id="mprev" alt="Your meme" hidden></label>
+    <div class="sendf">
+      <h3>Got a better one?</h3>
+      <p>Send it to the captain. If he laughs, it goes on the wall.</p>
+      <div><label class="h" for="mby">Your X handle, if you want credit</label><div class="hd"><div class="at">@<input type="text" id="mby" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourhandle"></div><button class="btn" type="submit" id="msend" disabled>Send to the captain</button></div></div>
+      <p class="msg" id="mmsg" role="status"></p>
+      <p class="fine">Only send pictures you're allowed to share. Animated GIFs go up as a still.</p>
+    </div>
+  </form>
+  <dialog id="lb" aria-label="Meme"><img id="lbi" alt=""><div class="bar"><span id="lbb"></span><a class="btn ghost" id="lbs" download="catsuo-meme.jpg">Save</a><a class="btn" id="lbx" target="_blank" rel="noopener">Post on X</a><button class="btn ghost" type="button" id="lbc">Close</button></div></dialog>
+</section>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},wall=$('wall'),more=$('wmore'),all=false,extra=[];
+var ours=[['01','The captain showing the family a chart at Christmas dinner. Grandma: so what do you actually do for work now'],['05','The captain dragging a huge sack of envelopes. The boss\'s wallet: bro I\'m full. Us at 3am with another bag'],['08','The captain at a job interview. Where do you see yourself in 5 years? Yacht or under a bridge, no in between'],['06','The captain watching paper hands leave. I\'ll just buy back lower. He never bought back'],['03','The captain in bed staring at his phone. Her: he\'s probably thinking about other girls. Him at 3am'],['07','The captain sweating over a red button. Me about to put my last $40 into a cat coin'],['02','The captain sipping coffee among crashing charts. Me after turning my rent money into a learning experience'],['04','The captain steering a boat through a storm. The dev telling everyone it\'s just a healthy pullback']]
+ .map(function(m){return {src:'a/m/'+m[0]+'.jpg',th:'a/m/'+m[0]+'t.jpg',alt:m[1],by:''}});
+function draw(){var l=extra.concat(ours),n=all?l.length:8;wall.textContent='';l.slice(0,n).forEach(function(m){var li=document.createElement('li'),b=document.createElement('button'),i=document.createElement('img');b.type='button';i.loading='lazy';i.src=m.th||m.src;i.alt=m.alt;i.onerror=function(){li.remove()};b.appendChild(i);if(m.by){var s=document.createElement('span');s.className='by';s.textContent='@'+m.by;b.appendChild(s)}b.addEventListener('click',function(){open(m)});li.appendChild(b);wall.appendChild(li)});more.hidden=l.length<=8||all;more.textContent='Show all '+l.length+' memes'}
+more.addEventListener('click',function(){all=true;draw()});
+var lb=$('lb');
+function open(m){$('lbi').src=m.src;$('lbi').alt=m.alt;$('lbb').textContent=m.by?'By @'+m.by:'By the captain\'s crew';$('lbs').href=m.src;$('lbx').href='https://x.com/intent/post?text='+encodeURIComponent('$CATSUO\n\ncatsuo.fun');lb.showModal()}
+$('lbc').addEventListener('click',function(){lb.close()});lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+function load(){fetch('/api/memes').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){extra=(d.memes||[]).map(function(m){return {src:m.src||'/api/memes?img='+encodeURIComponent(m.id),by:m.by||'',alt:m.by?'Meme sent in by @'+m.by:'Meme sent in by the crew'}});draw()}).catch(function(){})}
+draw();load();document.addEventListener('memes:refresh',load);
+/* sending one in: shrink it here first, which also strips location and camera data */
+var blob=null,busy=false,prev=$('mprev'),dz=$('dropm'),msg=$('mmsg'),go=$('msend');
+function say(t,bad){msg.textContent=t;msg.classList.toggle('bad',!!bad)}
+function reset(){blob=null;if(prev.src)URL.revokeObjectURL(prev.src);prev.removeAttribute('src');prev.hidden=true;dz.classList.remove('has');go.disabled=true;$('mfile').value=''}
+function pick(f){if(!f||busy)return;if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)){say('That has to be a JPG, PNG, WebP or GIF',1);return}if(f.size>25e6){say('That picture is over 25 MB',1);return}
+ createImageBitmap(f).then(function(b){if(Math.min(b.width,b.height)<200)throw 'That picture is too small to read';var k=Math.min(1,1400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(b,0,0,c.width,c.height);
+  return new Promise(function(ok){c.toBlob(ok,'image/jpeg',.87)})}).then(function(b){if(!b||b.size>3e6)throw 'That picture is too big';reset();blob=b;prev.src=URL.createObjectURL(b);prev.hidden=false;dz.classList.add('has');go.disabled=false;say('Looks good. Send it')}).catch(function(e){say(typeof e==='string'?e:'Could not open that picture. Try a JPG or PNG',1)})}
+$('mby').addEventListener('input',function(e){if(/^@/.test(e.target.value))e.target.value=e.target.value.replace(/^@+/,'')});
+$('mfile').addEventListener('change',function(e){pick(e.target.files[0])});
+['dragenter','dragover'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.add('over')})});
+['dragleave','drop'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.remove('over')})});
+dz.addEventListener('drop',function(e){pick(e.dataTransfer.files[0])});
+$('sendm').addEventListener('submit',function(e){e.preventDefault();if(!blob||busy)return;var by=$('mby').value.trim().replace(/^@/,'');if(!/^[A-Za-z0-9_]{0,15}$/.test(by)){say('X handles only have letters, numbers and _',1);$('mby').focus();return}
+ busy=true;go.disabled=true;say('Sending…');
+ fetch('/api/memes?by='+encodeURIComponent(by),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:blob}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok)throw d.error||'It did not send. Try again'})}).then(function(){busy=false;reset();say('Sent. It shows up here once the captain approves it');document.dispatchEvent(new Event('memes:sent'))}).catch(function(x){busy=false;go.disabled=false;say(typeof x==='string'?x:'It did not send. Check your connection and try again',1)})});
+})()</script>
+
+<style>
 #buy{padding-top:0}
 .yon{list-style:none;padding:0;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);counter-reset:s}
 .yon li{position:relative;border:var(--line) solid var(--ink);background:#fff;padding:var(--s4);counter-increment:s;display:flex;flex-direction:column;gap:var(--s1);min-height:210px;overflow:hidden}
@@ -728,7 +816,7 @@ function countUp(from,to){var t0=performance.now(),d=1400;(function step(t){var 
 function bang(amt){plus.textContent='+'+fmt(amt);boom.classList.remove('go');void boom.offsetWidth;boom.classList.add('go');nEl.classList.remove('hit');void nEl.offsetWidth;nEl.classList.add('hit')}
 var known=null;
 function render(d){
- if(typeof d.balance!=='number')throw 0;
+ if(typeof d.balance!=='number')throw 0;if(d.supply>0)S=d.supply;
  var seen=store.get('catsuo-bag-seen'),prev=store.get('catsuo-bag-bal');
  var list=d.incoming||[],sigs=list.map(function(x){return x.sig});
  var ref=known||seen;var fresh=ref?list.filter(function(x){return ref.indexOf(x.sig)<0}):[];
@@ -913,5 +1001,6 @@ var seen=st.get('cnn-seen')|0;if(EP.length>seen){document.getElementById('tvNew'
 if(st.get('cnn-off')==='1'){cnn.classList.add('min')}else idle();
 })()</script>
 
+<script src="a/motion.js"></script>
 </body>
 </html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>The captain's desk</title>
+<style>
+@font-face{font-family:Dela;src:url(a/f/dela-gothic-one-latin-400-normal.woff2)}
+@font-face{font-family:Zen;font-weight:500;src:url(a/f/zen-kaku-gothic-new-latin-500-normal.woff2)}
+@font-face{font-family:Zen;font-weight:700;src:url(a/f/zen-kaku-gothic-new-latin-700-normal.woff2)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#f5f3ee;color:#0a0a0a;font:500 17px/1.6 Zen,Arial,sans-serif}
+[hidden]{display:none!important}
+.w{max-width:1240px;margin:auto;padding:24px clamp(16px,4vw,48px) 80px}
+h1{font:400 clamp(30px,5vw,48px)/1.05 Dela,Arial;margin:16px 0 8px}h2{font:400 24px/1.1 Dela,Arial;margin:0}
+p{margin:0;max-width:62ch}.g{color:#4f4c46}
+button{font:700 16px/1 Zen,Arial;min-height:48px;padding:0 20px;border:3px solid #0a0a0a;background:#fff;color:#0a0a0a;cursor:pointer}
+button:hover{background:#0a0a0a;color:#fff}button.k{background:#0a0a0a;color:#fff}button.k:hover{background:#fff;color:#0a0a0a}button.no{color:#a80f15;border-color:#a80f15}button.no:hover,button.sure{background:#a80f15!important;color:#fff!important}
+button[disabled]{opacity:.45;pointer-events:none}
+:focus-visible{outline:3px solid #c4161c;outline-offset:3px}
+form{margin-top:24px;border:3px solid #0a0a0a;background:#fff;padding:24px;max-width:520px;display:grid;gap:12px}
+label{font-weight:700}input{font:500 18px Zen,Arial;padding:0 14px;min-height:50px;border:3px solid #0a0a0a;width:100%}
+.err{color:#a80f15;font-weight:700;min-height:1.6em}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 20px;align-items:center}.tabs .out{margin-left:auto}
+.tabs [aria-pressed=true]{background:#0a0a0a;color:#fff}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.c{border:3px solid #0a0a0a;background:#fff;display:flex;flex-direction:column}
+.c .im{background:#e7e4dc;height:320px;display:grid;place-items:center;border-bottom:3px solid #0a0a0a}
+.c img{max-width:100%;max-height:317px;display:block;cursor:zoom-in}
+.c .m{padding:12px 14px 0;font-size:15px;line-height:1.5}.c .m b{display:block;font-size:17px;overflow-wrap:anywhere}
+.c .b{display:flex;gap:10px;padding:14px;margin-top:auto}.c .b button{flex:1;padding:0 8px}
+.none{border:3px dashed #0a0a0a;padding:40px 24px;text-align:center;max-width:none}
+dialog{border:3px solid #0a0a0a;padding:0;max-width:94vw;max-height:94vh}dialog img{display:block;max-width:100%;max-height:92vh}dialog::backdrop{background:rgba(10,10,10,.86)}
+</style></head><body><div class="w">
+<h1>The captain's desk</h1><p class="g">Memes wait here until you say yes. Nobody else can see them before that.</p>
+<form id="in"><label for="key">Password</label><input id="key" type="password" autocomplete="current-password" required><button class="k">Open the desk</button><p class="err" id="e1" role="alert"></p></form>
+<div id="desk" hidden><div class="tabs"><button id="t1" aria-pressed="true">Waiting</button><button id="t2" aria-pressed="false">On the wall</button><button id="re">Refresh</button><button class="out" id="out">Lock the desk</button></div><p class="err" id="e2" role="status"></p><div class="gr" id="gr"></div></div>
+<dialog id="z"><img alt="Meme, full size"></dialog></div>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},key='',data=null,tab='waiting',pics={};
+var ss={get:function(){try{return sessionStorage.getItem('cap-key')||''}catch(e){return ''}},set:function(v){try{v?sessionStorage.setItem('cap-key',v):sessionStorage.removeItem('cap-key')}catch(e){}}};
+function call(o,raw){return fetch('/api/memes-admin',{method:'POST',headers:{'Content-Type':'application/json','x-key':key},body:JSON.stringify(o)}).then(function(r){if(r.ok)return raw?r.blob():r.json();return r.json().catch(function(){return {}}).then(function(d){var e=new Error(d.error||'Something went wrong. Try again');e.code=r.status;throw e})})}
+function load(){return call({action:'list'}).then(function(d){data=d;$('in').hidden=true;$('desk').hidden=false;ss.set(key);draw()})}
+function lock(m){key='';ss.set('');data=null;$('desk').hidden=true;$('in').hidden=false;$('e1').textContent=m||''}
+function fail(e){if(e.code===401)lock(e.message);else $($('desk').hidden?'e1':'e2').textContent=e.message}
+function draw(){$('t1').textContent='Waiting ('+data.waiting.length+')';$('t2').textContent='On the wall ('+data.wall.length+')';$('t1').setAttribute('aria-pressed',tab==='waiting');$('t2').setAttribute('aria-pressed',tab==='wall');
+ var g=$('gr');g.textContent='';var l=data[tab];if(!l.length){var p=document.createElement('p');p.className='none';p.style.gridColumn='1/-1';p.textContent=tab==='waiting'?'All caught up. New memes land here.':'No crew memes up yet. The 8 originals are always on the wall.';g.appendChild(p)}
+ l.forEach(function(m){var c=document.createElement('div');c.className='c';c.innerHTML='<div class="im"><img alt=""></div><div class="m"><b></b><span></span></div><div class="b"></div>';var im=c.querySelector('img');im.alt='Meme from '+(m.by?'@'+m.by:'someone');c.querySelector('b').textContent=m.by?'@'+m.by:'No handle given';c.querySelector('.m span').textContent=new Date(m.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  (pics[m.id]?Promise.resolve(pics[m.id]):call({action:'img',id:m.id},1).then(function(b){return pics[m.id]=URL.createObjectURL(b)})).then(function(u){im.src=u}).catch(function(){});
+  im.onclick=function(){$('z').firstChild.src=im.src;$('z').showModal()};
+  var b=c.querySelector('.b');if(tab==='waiting'){b.appendChild(btn('Approve','k','approve',m,c));b.appendChild(btn('Reject','no','reject',m,c,1))}else b.appendChild(btn('Take down','no','remove',m,c,1));g.appendChild(c)})}
+function btn(t,cl,act,m,c,sure){var b=document.createElement('button'),to;b.type='button';b.className=cl;b.textContent=t;b.onclick=function(){if(sure&&!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Delete it?';to=setTimeout(function(){b.classList.remove('sure');b.textContent=t},3500);return}clearTimeout(to);
+  [].forEach.call(c.querySelectorAll('button'),function(x){x.disabled=true});$('e2').textContent='';call({action:act,id:m.id}).then(function(){var from=act==='remove'?'wall':'waiting';data[from]=data[from].filter(function(x){return x.id!==m.id});if(act==='approve')data.wall.unshift(m);draw()}).catch(function(e){[].forEach.call(c.querySelectorAll('button'),function(x){x.disabled=false});fail(e)})};return b}
+$('in').onsubmit=function(e){e.preventDefault();key=$('key').value;$('key').value='';$('e1').textContent='Opening…';load().then(function(){$('e1').textContent=''}).catch(fail)};
+$('t1').onclick=function(){tab='waiting';draw()};$('t2').onclick=function(){tab='wall';draw()};$('re').onclick=function(){load().catch(fail)};$('out').onclick=function(){lock()};$('z').onclick=function(){$('z').close()};
+key=ss.get();if(key)load().catch(fail);
+})()</script></body></html>
