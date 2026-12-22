@@ -782,7 +782,7 @@ poll();setInterval(poll,45000);document.addEventListener('visibilitychange',func
 </script>
 <script>window.CATSUO_TV_IDLE='https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_141818_78d4002c-8ee9-4d09-8c60-e66e82f284b9.mp4';window.CATSUO_TV=[
 {src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_145857_6d60b00f-4f9a-48c8-9935-c445eb7c770a.mp4',subs:[[0,2.5,"This is Catsuo News."],[2.62,4.6,"I'm the captain."],[4.74,9.15,"Tonight: 32 million $CATSUO landed in the boss's bag."],[9.24,12.1,"The mailman says his paws hurt."],[12.2,14.1,"I am the mailman."]]},
-{src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_150002_1d191e53-df57-4c2c-9cf8-90d9329283c2.mp4',subs:[[0,4.8,"49 million $CATSUO, locked until March."],[4.92,6.8,"The key went down the drain."],[6.88,8.05,"I checked."],[8.14,9.75,"It's still down there."],[9.82,11.1,"Back to you... me."]]}];</script>
+{src:'https://d8j0ntlcm91z4.cloudfront.net/user_3Lcb4WeWLSifgNwrJ6Z2OfFNHUQ/hf_20261222_150002_1d191e53-df57-4c2c-9cf8-90d9329283c2.mp4',subs:[[0,4.8,"49 million $CATSUO, locked until March."],[4.92,6.8,"The key went down the drain."],[6.88,8.05,"I checked."],[8.14,9.75,"It's still down there."]]],end:9.6}];</script>
 <style>
 #cnn{position:fixed;right:22px;bottom:22px;z-index:90;width:360px;font-family:var(--body)}
 #cnn .tvset{position:relative;background-color:#fff;background-image:radial-gradient(circle,rgba(10,10,10,.13) 1.1px,transparent 1.5px);background-size:6px 6px;border:4px solid var(--ink);border-radius:22px;padding:14px 14px 12px;box-shadow:7px 7px 0 var(--ink)}
@@ -855,7 +855,7 @@ poll();setInterval(poll,45000);document.addEventListener('visibilitychange',func
 <script>(function(){
 var cnn=document.getElementById('cnn');if(!cnn)return;if(!/[?&]tv=1/.test(location.search))return;cnn.hidden=false;document.getElementById('cnnopen').hidden=false;
 var sub=document.getElementById('tvSub'),tk=document.getElementById('tvT'),snd=document.getElementById('tvSnd');
-var EP=(window.CATSUO_TV||[]).map(function(e){return {src:e.src,lines:e.lines,subs:e.subs,lead:0,tail:.3}});var IDLE=window.CATSUO_TV_IDLE||'a/tv/idle.mp4';
+var EP=(window.CATSUO_TV||[]).map(function(e){return {src:e.src,lines:e.lines,subs:e.subs,end:e.end,lead:0,tail:.3}});var IDLE=window.CATSUO_TV_IDLE||'a/tv/idle.mp4';
 var st={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,x){try{localStorage.setItem(k,x)}catch(e){}}};
 var jokes=['Captain still on the keyboard','Bags are being carried, not checked','Nothing leaves without a stamp','Hat me: crew wears the hat','Brok lives on Bitcoin. The captain lives on the desk','Weather: ink, with a chance of ドン'];
 var live=[];
@@ -889,7 +889,7 @@ function startEp(){if(document.hidden||cnn.classList.contains('min')){timer=setT
 function endEp(v){if(mode!=='ep')return;flash();v.classList.remove('on');setTimeout(function(){v.pause()},300);idle()}
 function cur_v(){return L[1-layer]}
 function timeSubs(e,d){if(e.subs)return;var a=e.lead||0,b=Math.max(a+1,d-(e.tail||.3)),tot=0;e.lines.forEach(function(x){tot+=x.length+8});var t=a;e.subs=e.lines.map(function(x){var w=(b-a)*(x.length+8)/tot,c=[t,t+w,x];t+=w;return c})}
-(function subLoop(){var v=cur_v();if(mode==='ep'&&cur&&!v.paused){if(!cur.subs&&isFinite(v.duration))timeSubs(cur,v.duration);if(cur.subs){var t=v.currentTime,x='';cur.subs.forEach(function(c){if(t>=c[0]&&t<c[1])x=c[2]});if(sub.textContent!==x)sub.textContent=x;sub.classList.toggle('on',!!x)}}else if(mode!=='ep'){sub.classList.remove('on')}requestAnimationFrame(subLoop)})();
+(function subLoop(){var v=cur_v();if(mode==='ep'&&cur&&cur.end&&!v.paused&&v.currentTime>=cur.end){endEp(v)}if(mode==='ep'&&cur&&!v.paused){if(!cur.subs&&isFinite(v.duration))timeSubs(cur,v.duration);if(cur.subs){var t=v.currentTime,x='';cur.subs.forEach(function(c){if(t>=c[0]&&t<c[1])x=c[2]});if(sub.textContent!==x)sub.textContent=x;sub.classList.toggle('on',!!x)}}else if(mode!=='ep'){sub.classList.remove('on')}requestAnimationFrame(subLoop)})();
 snd.addEventListener('click',function(){soundOn=!soundOn;var v=cur_v();if(mode==='ep')v.muted=!soundOn;document.getElementById('tvSndX').style.display=soundOn?'none':'';snd.setAttribute('aria-label',soundOn?'Sound off':'Sound on');
  if(soundOn){amb.play().catch(function(){});setAmb(mode==='ep'?.07:.32);if(mode==='idle'){clearTimeout(timer);timer=setTimeout(startEp,600)}}else{ambT=0;sting.pause()}});
 document.getElementById('tvBig').addEventListener('click',function(){cnn.classList.toggle('big')});
