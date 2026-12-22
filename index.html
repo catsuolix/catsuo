@@ -376,14 +376,15 @@ section{padding-block:var(--sec)}
     <div class="pic"><img src="a/envelope.jpg" alt="The captain on a rooftop holding up a sealed envelope under the moon" width="1600" height="901" loading="lazy"></div>
     <div class="say">
       <div class="btop"><span class="who">Tetsuo holds</span><span class="live" id="bagLive"><i></i><span>Live</span></span></div>
-      <p class="n" id="n" aria-live="polite">19,000,000<small>$CATSUO</small></p>
-      <p class="pct"><b id="pc">1.9%</b> of the whole supply</p>
+      <p class="n" id="n" aria-live="polite">25,000,000<small>$CATSUO</small></p>
+      <p class="pct"><b id="pc">2.5%</b> of the whole supply</p>
       <div class="boom" id="boom" aria-hidden="true"><span class="w">ドサッ!</span><span class="p" id="plus">+0</span></div>
     </div>
   </div>
   <div class="box">
-    <h3>His mailbox <span id="cnt">1 delivery so far</span></h3>
+    <h3>His mailbox <span id="cnt">2 deliveries so far</span></h3>
     <div class="mail" id="mail">
+      <a class="env" href="https://solscan.io/tx/3YZ2vPx6TEMkYkuhccbAsPRJtywywcEKh8VRAtyAh3zeANtkVUF3JgTKjyUA9GB5Kxznpy6tHLscduBnXLeVZUjR" target="_blank" rel="noopener"><em class="seal">封</em><b>+6,000,000</b><span><i>22 Dec</i><i>0.6%</i></span></a>
       <a class="env" href="https://solscan.io/tx/2btCvoSRzctywsTr1hAyUSpUpNPqWTkYfz7N4i398XAAwSHy6Le3RY7s4cnVqko6dPJKLAToo1UwHDfQTpEQGeKN" target="_blank" rel="noopener"><em class="seal">封</em><b>+19,000,000</b><span><i>22 Dec</i><i>1.9%</i></span></a>
       <div class="slot">Next one lands here</div>
     </div>
@@ -434,7 +435,7 @@ section{padding-block:var(--sec)}
   <div class="head"><span class="tab" aria-hidden="true">次回</span><div><h2 id="h-ord">The captain's orders</h2><p>What's done, what's next.</p></div><span class="no" aria-hidden="true">P.07</span></div>
   <div class="grid">
     <div class="ord">
-      <div><span class="st">Done</span><h3>Day one</h3><ul><li>$CATSUO launched on pump.fun</li><li>About 5% of supply locked to 2027</li><li>Trailer, banner and art</li><li>This site</li><li>First 1.9% sent to tetsuo</li></ul></div>
+      <div><span class="st">Done</span><h3>Day one</h3><ul><li>$CATSUO launched on pump.fun</li><li>About 5% of supply locked to 2027</li><li>Trailer, banner and art</li><li>This site</li><li>First $CATSUO sent to tetsuo</li></ul></div>
       <div class="now"><span class="st">Next</span><h3>Spreading the word</h3><ul><li>Sending $CATSUO to some of the biggest names in the space and in AgenC</li><li>More for the ones who were here first</li></ul></div>
       <div class="later"><span class="st" style="background:#fff">Later</span><h3>More for the crew</h3><ul><li>New tools on this site</li><li>Announced on X first</li></ul></div>
     </div>
@@ -600,7 +601,7 @@ tick();setInterval(tick,1000);
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>(function(){
-var S=1e9,bal=19e6,nEl=document.getElementById('n'),pc=document.getElementById('pc'),boom=document.getElementById('boom'),mail=document.getElementById('mail'),cnt=document.getElementById('cnt'),plus=document.getElementById('plus'),live=document.getElementById('bagLive');
+var S=1e9,bal=25e6,nEl=document.getElementById('n'),pc=document.getElementById('pc'),boom=document.getElementById('boom'),mail=document.getElementById('mail'),cnt=document.getElementById('cnt'),plus=document.getElementById('plus'),live=document.getElementById('bagLive');
 if(!nEl)return;
 var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function fmt(v){return Math.round(v).toLocaleString('en-US')}
@@ -615,7 +616,7 @@ function bang(amt){plus.textContent='+'+fmt(amt);boom.classList.remove('go');voi
 var known=null;
 function render(d){
  if(typeof d.balance!=='number')throw 0;
- S=d.supply||S;var seen=store.get('catsuo-bag-seen'),prev=store.get('catsuo-bag-bal');
+ var seen=store.get('catsuo-bag-seen'),prev=store.get('catsuo-bag-bal');
  var list=d.incoming||[],sigs=list.map(function(x){return x.sig});
  var ref=known||seen;var fresh=ref?list.filter(function(x){return ref.indexOf(x.sig)<0}):[];
  var from=known?bal:(fresh.length&&typeof prev==='number'?prev:d.balance);
