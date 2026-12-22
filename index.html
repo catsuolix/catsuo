@@ -354,6 +354,8 @@ section{padding-block:var(--sec)}
 .box h3{font:400 clamp(20px,2vw,26px)/1 var(--disp);margin-bottom:var(--s3);display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
 .box h3 span{font:700 14px/1 var(--body);color:var(--grey)}
 .mail{display:flex;gap:var(--s3);overflow-x:auto;padding:6px 4px 10px;scroll-snap-type:x mandatory}
+@media(min-width:700px){.mail{flex-wrap:wrap;overflow:visible}}
+.mail{scrollbar-width:thin}
 .env{flex:0 0 220px;scroll-snap-align:start;position:relative;aspect-ratio:1.6;background:#fff;border:var(--line) solid var(--ink);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s}
 .env:hover{transform:translate(-2px,-2px)}
 .env::before{content:"";position:absolute;left:0;right:0;top:0;height:44%;background:linear-gradient(to bottom right,transparent calc(50% - 1.5px),var(--ink) calc(50% - 1.5px),var(--ink) calc(50% + 1.5px),transparent calc(50% + 1.5px)) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent calc(50% - 1.5px),var(--ink) calc(50% - 1.5px),var(--ink) calc(50% + 1.5px),transparent calc(50% + 1.5px)) right/50% 100% no-repeat}
