@@ -95,7 +95,7 @@ section{padding-block:var(--sec)}
 <header class="top">
   <div class="wrap">
     <a class="mark" href="#top"><b>CAPTAIN CATSUO</b><span>キャプテン・キャツオ</span></a>
-    <nav aria-label="Sections"><a href="#captain">The captain</a><a href="#brok">Brok</a><a href="#hat">Hat me</a><a href="#lock">The lock</a><a href="#boss">Tetsuo's bag</a><a href="#stash">The stash</a><a href="#buy">How to buy</a></nav>
+    <nav aria-label="Sections"><a href="#captain">The captain</a><a href="#brok" class="nbrok">Brok</a><a href="#hat">Hat me</a><a href="#lock">The lock</a><a href="#boss">Tetsuo's bag</a><a href="#stash">The stash</a><a href="#buy">How to buy</a></nav>
     <a class="btn" href="https://pump.fun/coin/PdLWWoGtoATNptyjCKuWn38PByaaJPvZ3pzx8aZpump" target="_blank" rel="noopener">Buy $CATSUO</a>
   </div>
 </header>
@@ -132,7 +132,7 @@ section{padding-block:var(--sec)}
     <div class="panel title">
       <span class="kana" aria-hidden="true">キャプテン・キャツオ</span>
       <h1>Captain<br>Catsuo</h1>
-      <span class="pair">$CATSUO × $BROK</span>
+      <span class="pair">$CATSUO × <span class="bk">$BROK</span></span>
     </div>
     <div class="panel vidp">
       <video id="vid" src="a/trailer.mp4" poster="a/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Captain Catsuo trailer"></video>
@@ -184,6 +184,17 @@ section{padding-block:var(--sec)}
 .night{background:var(--ink);color:#fff}
 .night .head p,.night .head .no{color:#bdbab2}
 .night .tab{background:#fff;color:var(--ink)}
+#brok .tab{background:var(--amber);color:var(--ink)}
+#brok h2{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:.12em;text-underline-offset:.14em}
+#brok .tower{border-color:var(--amber);box-shadow:8px 8px 0 var(--amber)}
+#brok .bcopy{border-color:var(--amber)}
+#brok .bcopy b{color:var(--amber)}
+#brok .bcopy b.bk{background:var(--amber);color:var(--ink);padding:1px 6px}
+#brok .bcopy .btn{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+#brok .bcopy .btn:hover{background:transparent;color:var(--amber)}
+.pair .bk{background:var(--amber);padding:2px 5px;margin-left:2px;box-shadow:inset 0 0 0 2px var(--ink)}
+nav a.nbrok{display:inline-flex;align-items:center;gap:7px}
+nav a.nbrok::before{content:"";width:11px;height:11px;background:var(--amber);box-shadow:inset 0 0 0 2px var(--ink)}
 .tower{grid-column:1/7;aspect-ratio:16/9;border-color:#fff}
 .bcopy{grid-column:7/13;border:var(--line) solid #fff;padding:var(--s4);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s3)}
 .bcopy p{font-size:16px;line-height:1.65;color:#e8e5de}
@@ -225,7 +236,7 @@ section{padding-block:var(--sec)}
     <div class="grid">
       <div class="panel tower"><img src="a/tower.jpg" alt="The captain on a stone tower carved with hexadecimal numbers" loading="lazy" width="2000" height="1126"></div>
       <div class="bcopy">
-        <p>$CATSUO is paired with <b>$BROK</b>, tetsuo's language model. It learned the cypherpunk canon: Satoshi's white paper, Hal Finney, Eric Hughes, Nick Szabo and ten more texts.</p>
+        <p>$CATSUO is paired with <b class="bk">$BROK</b>, tetsuo's language model. It learned the cypherpunk canon: Satoshi's white paper, Hal Finney, Eric Hughes, Nick Szabo and ten more texts.</p>
         <p><b>15,735,168 weights</b>, the tokenizer, the code and the tests are inscribed on Bitcoin in <b>65 inscriptions</b>. The whole model is <b>8.2 MB</b> and it runs in your browser.</p>
         <a class="btn" href="https://brok.agenc.ag/" target="_blank" rel="noopener">Open Brok</a>
       </div>
