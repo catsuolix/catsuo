@@ -101,7 +101,7 @@ section{padding-block:var(--sec)}
 <header class="top">
   <div class="wrap">
     <a class="mark" href="#top"><b>CAPTAIN CATSUO</b><span>キャプテン・キャツオ</span></a>
-    <nav aria-label="Sections"><a href="#captain">Captain</a><a href="#brok" class="nbrok">Brok</a><a href="#hat">Hat me</a><a href="#lock">Lock</a><a href="#boss">Tetsuo's bag</a><a href="#stash">Stash</a><a href="#buybacks" id="navBb" hidden>Buybacks</a><a href="#memes">Memes</a><a href="#buy">How to buy</a></nav>
+    <nav aria-label="Sections"><a href="#captain">Captain</a><a href="#brok" class="nbrok">Brok</a><a href="#hat">Hat me</a><a href="#lock">Lock</a><a href="#boss">Tetsuo's bag</a><a href="#stash">Stash</a><a href="#buybacks" id="navBb">Buybacks</a><a href="#memes">Memes</a><a href="#buy">How to buy</a></nav>
     <a class="tixb" href="cinema" data-walk>Cinema</a>
     <a class="btn" href="https://pump.fun/coin/PdLWWoGtoATNptyjCKuWn38PByaaJPvZ3pzx8aZpump" target="_blank" rel="noopener" aria-label="Buy $CATSUO"><span>Buy<i> $CATSUO</i></span></a>
   </div>
@@ -533,6 +533,7 @@ nav a.nbrok::before{content:"";width:11px;height:11px;background:var(--amber);bo
 .bbn div{padding:var(--s4);container-type:inline-size}.bbn div+div{border-left:var(--line) solid var(--ink)}
 .bbn b{display:block;font:400 clamp(17px,13.5cqi,32px)/1 var(--disp);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bbn span{display:block;margin-top:8px;font:700 14px/1.35 var(--body);color:var(--grey)}
+.purses:empty{min-height:243px}
 .purses{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:var(--g)}
 .purse{display:flex;flex-direction:column;background:var(--ink);color:#fff;padding:var(--s4);border:var(--line) solid var(--ink);container-type:inline-size}
 .purse h3{font-size:19px;line-height:1.15}.purse .ro{font:700 14px/1.4 var(--body);color:#d6d3ca;margin:6px 0 var(--s3)}
@@ -563,16 +564,16 @@ nav a.nbrok::before{content:"";width:11px;height:11px;background:var(--amber);bo
 @media(max-width:560px){.bbn{grid-template-columns:1fr}.bbn div+div{border-left:0;border-top:var(--line) solid var(--ink)}.bbn div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;container-type:normal}.bbn b{order:2;font-size:21px}.bbn span{margin:0}.purses{grid-template-columns:minmax(0,1fr)}.recp{padding:0 var(--s3) var(--s4)}.bbn div,.purse{padding:var(--s3)}}
 @media(prefers-reduced-motion:reduce){.recl .new{animation:none}}
 </style>
-<section id="buybacks" class="wrap" aria-labelledby="h-bb" hidden>
+<section id="buybacks" class="wrap" aria-labelledby="h-bb">
   <div class="head"><span class="tab" aria-hidden="true">第七話</span><div><h2 id="h-bb">The captain keeps receipts</h2><p>These wallets are ours. They buy back $CATSUO, and sometimes send some to people. Every move prints here, straight from the chain.</p></div><span class="no" aria-hidden="true">P.07</span></div>
   <div class="bb">
     <div class="bbl">
       <div class="panel bbp"><img src="a/shop.webp" loading="lazy" decoding="async" width="1800" height="1013" alt="The captain at a shop counter, seriously buying up a heap of paw coins while the cash register prints an endless receipt"></div>
-      <div class="bbn"><div><b id="bbBought">0</b><span>$CATSUO bought back</span></div><div><b id="bbHeld">0</b><span id="bbHeldL">in the wallets now</span></div><div><b id="bbCnt">0</b><span>sent to people</span></div></div>
+      <div class="bbn"><div><b id="bbBought">…</b><span>$CATSUO bought back</span></div><div><b id="bbHeld">…</b><span id="bbHeldL">in the wallets now</span></div><div><b id="bbCnt">…</b><span>sent to people</span></div></div>
       </div>
     <div class="rec"><div class="recp">
       <div class="rt"><h3>Receipt</h3><span class="live" id="bbLive"><i></i><span>Live</span></span></div>
-      <ul class="recl" id="recl" tabindex="0" aria-label="All moves, newest first"></ul>
+      <ul class="recl" id="recl" tabindex="0" aria-label="All moves, newest first"><li class="no">Printing the receipt…</li></ul>
       <div class="rett" id="rett"></div>
     </div></div>
     <div id="purses" class="purses"></div>
@@ -592,7 +593,7 @@ var K={buy:['買','Bought back','+'],sell:['売','Sold','-'],out:['送','Sent ou
 var when=function(t){return new Date(t*1000).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
 function line(l,a,b){var d=el('div');d.append(el('span','',a),el('span','',b));l.append(d)}
 function render(d){
- if(!d.wallets||!d.wallets.length)return;sec.hidden=false;$('navBb').hidden=false;
+ if(!d.wallets||!d.wallets.length){sec.hidden=$('navBb').hidden=true;return}sec.hidden=false;$('navBb').hidden=false;
  $('bbBought').textContent=short(d.bought);$('bbHeld').textContent=short(d.held);$('bbCnt').textContent=short(d.sent);
  var P=$('purses');P.textContent='';P.style.setProperty('--n',Math.min(4,d.wallets.length));d.wallets.forEach(function(w){var c=el('div','purse'),a=el('div'),h=el('div','ho',full(w.balance)),ad=el('div','ad'),b=el('button','','Copy'),s=el('a','','Solscan');
   a.append(el('h3','',w.name),el('p','ro',w.role));h.append(el('small','',pct(w.balance/d.supply*100)+' of supply'+(d.price?', '+usd(w.balance*d.price):'')));
