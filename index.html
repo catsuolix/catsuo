@@ -8,7 +8,7 @@
 <meta name="description" content="Tetsuo's cat. A character from the AgenC universe. One cat. One hat. One community.">
 <meta property="og:title" content="Captain Catsuo · $CATSUO">
 <meta property="og:description" content="Tetsuo's cat. One cat. One hat. One community. The trenches have a new commander.">
-<meta property="og:image" content="a/poster.jpg">
+<meta property="og:image" content="https://www.catsuo.fun/a/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="a/hat.webp">
 <style>
@@ -88,16 +88,22 @@ section{padding-block:var(--sec)}
 .mark span{font:400 12px/1 var(--disp);color:var(--grey)}
 .top nav{display:flex;margin-left:auto}
 .top nav a{font:700 14px/1 var(--body);text-decoration:none;padding:12px 11px;white-space:nowrap}
+.top nav a[hidden]{display:none}
 .top nav a:hover{text-decoration:underline}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
-@media(max-width:1000px){.top nav{display:none}.top .btn{margin-left:auto}}
-@media(max-width:430px){.mark span{display:none}}
+.mark span{display:none}
+@media(max-width:1240px){.top nav{display:none}.tixb{margin-left:auto}}
+.top .wrap{gap:14px}.top nav{margin-right:6px}.top .btn i{font-style:normal;white-space:pre}
+.tixb{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--seal);color:#fff;font:400 15px/1 var(--disp);text-decoration:none;transition:background .15s;-webkit-mask:radial-gradient(circle 7px at 0 50%,transparent 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 50%,transparent 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 97%,#000) 100% 0/51% 100% no-repeat}
+.tixb:hover{background:var(--ink)}
+@media(max-width:560px){.top .btn i{display:none}.mark b{font-size:clamp(13px,3.75vw,16px)}.top .wrap{gap:8px}.tixb{padding:0 17px}}
 </style>
 <header class="top">
   <div class="wrap">
     <a class="mark" href="#top"><b>CAPTAIN CATSUO</b><span>キャプテン・キャツオ</span></a>
-    <nav aria-label="Sections"><a href="#captain">The captain</a><a href="#brok" class="nbrok">Brok</a><a href="#hat">Hat me</a><a href="#lock">The lock</a><a href="#boss">Tetsuo's bag</a><a href="#stash">The stash</a><a href="#memes">Memes</a><a href="#buy">How to buy</a></nav>
-    <a class="btn" href="https://pump.fun/coin/PdLWWoGtoATNptyjCKuWn38PByaaJPvZ3pzx8aZpump" target="_blank" rel="noopener">Buy $CATSUO</a>
+    <nav aria-label="Sections"><a href="#captain">Captain</a><a href="#brok" class="nbrok">Brok</a><a href="#hat">Hat me</a><a href="#lock">Lock</a><a href="#boss">Tetsuo's bag</a><a href="#stash">Stash</a><a href="#buybacks" id="navBb" hidden>Buybacks</a><a href="#memes">Memes</a><a href="#buy">How to buy</a></nav>
+    <a class="tixb" href="cinema" data-walk>Cinema</a>
+    <a class="btn" href="https://pump.fun/coin/PdLWWoGtoATNptyjCKuWn38PByaaJPvZ3pzx8aZpump" target="_blank" rel="noopener" aria-label="Buy $CATSUO"><span>Buy<i> $CATSUO</i></span></a>
   </div>
 </header>
 
@@ -109,7 +115,13 @@ section{padding-block:var(--sec)}
 .title h1{font-size:clamp(44px,5.2vw,76px);line-height:.9;letter-spacing:-.03em;-webkit-text-stroke:10px #fff;paint-order:stroke fill;animation:stamp .6s cubic-bezier(.16,1,.3,1) both}
 .title .pair{font:400 clamp(14px,1.2vw,16px)/1 var(--disp);background:#fff;padding:7px 9px;border:2.5px solid var(--ink)}
 @keyframes stamp{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
-.vidp{grid-column:6/13;aspect-ratio:16/9}
+.vidw{grid-column:6/13;position:relative}
+.vidp{aspect-ratio:16/9}
+.adm{position:absolute;z-index:5;right:-14px;bottom:-20px;width:max-content;color:#fff;text-decoration:none;transform:rotate(-3deg);filter:drop-shadow(4px 5px 0 #0a0a0a);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.adm span{display:flex;align-items:center;gap:13px;height:64px;padding:0 28px;background:var(--seal);font:400 20px/1 var(--disp);-webkit-mask:radial-gradient(circle 9px at 0 50%,transparent 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,transparent 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 97%,#000) 100% 0/51% 100% no-repeat}
+.adm svg{width:17px;height:17px;fill:currentColor}
+.adm:hover{transform:rotate(0) scale(1.06)}
+#walk{position:fixed;inset:0;z-index:200;background:#000;opacity:0;pointer-events:none;transition:opacity .3s}#walk.on{opacity:1;pointer-events:auto}
 .vidp .sfx{right:var(--s2);top:var(--s1);writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-.08em;font-size:clamp(34px,4.2vw,60px)}
 .snd{position:absolute;left:var(--s2);bottom:var(--s2);z-index:4;min-height:44px;padding:0 var(--s3);border:2.5px solid #fff;background:rgba(0,0,0,.6);color:#fff;font:700 14px var(--body);cursor:pointer}
 .snd:hover{background:#fff;color:var(--ink)}
@@ -124,8 +136,8 @@ section{padding-block:var(--sec)}
 .copy{flex:none;min-height:44px;padding:0 var(--s3);border:2.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;font:800 14px var(--hand);text-transform:uppercase;cursor:pointer}
 .copy:hover{background:#fff;color:var(--ink)}
 .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
-@media(max-width:1000px){.title,.vidp{grid-column:1/-1}.strip{grid-template-columns:1fr;gap:var(--s5)}}
-@media(max-width:520px){.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn:first-child{grid-column:1/-1}.cab{border-radius:28px}}
+@media(max-width:1000px){.title,.vidw{grid-column:1/-1}.adm{right:10px}.strip{grid-template-columns:1fr;gap:var(--s5)}}
+@media(max-width:520px){.adm{right:-6px;bottom:-34px}.adm span{height:50px;font-size:16px;padding:0 22px}.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn:first-child{grid-column:1/-1}.cab{border-radius:28px}}
 </style>
 <main id="top">
 <div class="hero wrap">
@@ -135,11 +147,12 @@ section{padding-block:var(--sec)}
       <h1>Captain<br>Catsuo</h1>
       <span class="pair">$CATSUO × <span class="bk">$BROK</span></span>
     </div>
-    <div class="panel vidp">
+    <div class="vidw"><div class="panel vidp">
       <video id="vid" src="a/trailer.mp4" poster="a/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Captain Catsuo trailer"></video>
       <span class="sfx" aria-hidden="true">ゴゴゴ</span>
       <button class="snd" id="snd" type="button" aria-pressed="false">Sound on</button>
     </div>
+    <a class="adm" href="cinema" data-walk><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19l16-9.5z"/></svg>Watch the episodes</span></a></div>
     <div class="strip">
       <p class="cap">Tetsuo's cat. A character from the AgenC universe. One cat, one hat, one community. The trenches have a new commander.</p>
       <div class="bub cab">
@@ -510,6 +523,96 @@ nav a.nbrok::before{content:"";width:11px;height:11px;background:var(--amber);bo
 </section>
 
 <style>
+#buybacks{padding-top:0}
+#buybacks[hidden]{display:none}
+.bb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.bb>.bbl{grid-column:1/8}.bb>.rec{grid-column:8/13}
+.bbl{display:grid;gap:var(--g)}
+.bbp{aspect-ratio:3/2}
+.bbn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:var(--line) solid var(--ink);background:#fff}
+.bbn div{padding:var(--s4);container-type:inline-size}.bbn div+div{border-left:var(--line) solid var(--ink)}
+.bbn b{display:block;font:400 clamp(17px,13.5cqi,32px)/1 var(--disp);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bbn span{display:block;margin-top:8px;font:700 14px/1.35 var(--body);color:var(--grey)}
+.purses{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:var(--g)}
+.purse{display:flex;flex-direction:column;background:var(--ink);color:#fff;padding:var(--s4);border:var(--line) solid var(--ink);container-type:inline-size}
+.purse h3{font-size:19px;line-height:1.15}.purse .ro{font:700 14px/1.4 var(--body);color:#d6d3ca;margin:6px 0 var(--s3)}
+.purse .ho{margin-top:auto;font:400 clamp(20px,11.5cqi,30px)/1.05 var(--disp);letter-spacing:-.02em;white-space:nowrap}.purse .ho small{display:block;margin-top:7px;font:700 14px/1.3 var(--body);letter-spacing:0;color:#d6d3ca}
+.purse .ad{margin-top:var(--s3);padding-top:var(--s3);border-top:2px dashed rgba(255,255,255,.4);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.purse code{flex:1 0 auto;font:700 15px/1.3 var(--body);color:#fff}
+.purse button,.purse .ad a{font:800 13px/1 var(--hand);text-transform:uppercase;border:2.5px solid #fff;border-radius:999px;padding:9px 11px;background:none;color:#fff;text-decoration:none;cursor:pointer}
+@container(max-width:250px){.purse code{flex-basis:100%}.purse button,.purse .ad a{flex:1 1 0;text-align:center}}
+.purse button:hover,.purse .ad a:hover{background:#fff;color:var(--ink)}
+.rec{border:var(--line) solid var(--ink);background:#fff;display:flex}
+.recp{flex:1;display:flex;flex-direction:column;padding:0 var(--s4) var(--s4);background:conic-gradient(from 135deg at top,var(--ink) 90deg,#0000 0) 50% 0/20px 10px repeat-x}
+.recp .rt{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:30px 0 var(--s3);border-bottom:3px solid var(--ink)}
+.recp h3{font-size:clamp(20px,2vw,25px)}
+.recl{list-style:none;padding:0;margin:0;flex:1 1 0;min-height:240px;overflow-y:auto;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 44px),transparent);mask:linear-gradient(#000 calc(100% - 44px),transparent)}
+.recl::-webkit-scrollbar{display:none}.recl.all{-webkit-mask:none;mask:none}
+.recl a{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:2px dashed rgba(10,10,10,.28);text-decoration:none}
+.recl a:hover{background:var(--paper-2)}
+.recl em{grid-row:1/3;font:400 17px/1 var(--disp);font-style:normal;width:36px;height:36px;display:grid;place-items:center;background:var(--ink);color:#fff}
+.recl .sell em{background:var(--seal)}.recl .out em,.recl .in em{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}
+.recl b{font:900 16px/1.25 var(--body)}.recl i{font:400 clamp(16px,1.45vw,19px)/1.15 var(--disp);font-style:normal;text-align:right;white-space:nowrap}.recl .sell i{color:var(--seal)}
+.recl small{font:500 14px/1.35 var(--body);color:var(--grey)}.recl small+small{text-align:right;white-space:nowrap}
+.recl .new{animation:slam .6s cubic-bezier(.2,1.5,.4,1)}
+.recl .no{padding:var(--s4) 0;font:700 16px/1.5 var(--body);color:var(--grey);border-bottom:2px dashed rgba(10,10,10,.28)}
+.rett{display:grid;gap:5px;border-top:3px solid var(--ink);padding-top:var(--s3);font:700 15px/1.4 var(--body)}.rett div{display:flex;justify-content:space-between;gap:var(--s3)}.rett div:first-child{font:400 clamp(17px,1.7vw,21px)/1.25 var(--disp)}.rett span:last-child{text-align:right}
+.bbf{margin-top:var(--s3);font:500 15px/1.6 var(--body);color:var(--grey);max-width:none}
+@media(max-width:1180px){.purses{grid-template-columns:repeat(min(2,var(--n,4)),minmax(0,1fr))}}
+@media(max-width:1000px){.bb>.bbl,.bb>.rec{grid-column:1/-1}.recl{flex:none;max-height:420px}}
+@media(max-width:560px){.bbn{grid-template-columns:1fr}.bbn div+div{border-left:0;border-top:var(--line) solid var(--ink)}.bbn div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;container-type:normal}.bbn b{order:2;font-size:21px}.bbn span{margin:0}.purses{grid-template-columns:minmax(0,1fr)}.recp{padding:0 var(--s3) var(--s4)}.bbn div,.purse{padding:var(--s3)}}
+@media(prefers-reduced-motion:reduce){.recl .new{animation:none}}
+</style>
+<section id="buybacks" class="wrap" aria-labelledby="h-bb" hidden>
+  <div class="head"><span class="tab" aria-hidden="true">第七話</span><div><h2 id="h-bb">The captain keeps receipts</h2><p>These wallets are ours. They buy back $CATSUO, and sometimes send some to people. Every move prints here, straight from the chain.</p></div><span class="no" aria-hidden="true">P.07</span></div>
+  <div class="bb">
+    <div class="bbl">
+      <div class="panel bbp"><img src="a/shop.webp" loading="lazy" decoding="async" width="1800" height="1013" alt="The captain at a shop counter, seriously buying up a heap of paw coins while the cash register prints an endless receipt"></div>
+      <div class="bbn"><div><b id="bbBought">0</b><span>$CATSUO bought back</span></div><div><b id="bbHeld">0</b><span id="bbHeldL">in the wallets now</span></div><div><b id="bbCnt">0</b><span>sent to people</span></div></div>
+      </div>
+    <div class="rec"><div class="recp">
+      <div class="rt"><h3>Receipt</h3><span class="live" id="bbLive"><i></i><span>Live</span></span></div>
+      <ul class="recl" id="recl" tabindex="0" aria-label="All moves, newest first"></ul>
+      <div class="rett" id="rett"></div>
+    </div></div>
+    <div id="purses" class="purses"></div>
+  </div>
+  <p class="bbf">Every line opens the transaction on Solscan. If one of these wallets ever sells, that shows up here too. Past buybacks don't promise future ones, and they don't set a price.</p>
+</section>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},sec=$('buybacks'),known=null,first=true,rt;
+var full=function(n){return Math.round(n).toLocaleString('en-US')};
+var short=function(n){return n>=1e6?(n/1e6).toFixed(n>=1e8?0:n>=1e7?1:2).replace(/\.?0+$/,'')+'M':n>=1e4?Math.round(n/1e3)+'K':full(n)};
+var pay=function(n){return n>=1000?full(n):String(+n.toPrecision(n>=10?4:3))};
+var pct=function(n){return n<.01&&n>0?'under 0.01%':(+n.toFixed(2))+'%'};
+var usd=function(n){return '$'+(n>=100?full(n):n.toFixed(2))};
+var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+var code=function(a){var c=el('code','',a.slice(0,4)+'…'+a.slice(-4));c.title=a;return c};
+var K={buy:['買','Bought back','+'],sell:['売','Sold','-'],out:['送','Sent out','-'],in:['入','Received','+']};
+var when=function(t){return new Date(t*1000).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+function line(l,a,b){var d=el('div');d.append(el('span','',a),el('span','',b));l.append(d)}
+function render(d){
+ if(!d.wallets||!d.wallets.length)return;sec.hidden=false;$('navBb').hidden=false;
+ $('bbBought').textContent=short(d.bought);$('bbHeld').textContent=short(d.held);$('bbCnt').textContent=short(d.sent);
+ var P=$('purses');P.textContent='';P.style.setProperty('--n',Math.min(4,d.wallets.length));d.wallets.forEach(function(w){var c=el('div','purse'),a=el('div'),h=el('div','ho',full(w.balance)),ad=el('div','ad'),b=el('button','','Copy'),s=el('a','','Solscan');
+  a.append(el('h3','',w.name),el('p','ro',w.role));h.append(el('small','',pct(w.balance/d.supply*100)+' of supply'+(d.price?', '+usd(w.balance*d.price):'')));
+  b.type='button';b.setAttribute('aria-label','Copy address of '+w.name);b.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(w.address):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}).catch(function(){prompt('Copy this address',w.address)})};
+  s.href='https://solscan.io/account/'+w.address;s.target='_blank';s.rel='noopener';ad.append(code(w.address),b,s);c.append(a,h,ad);P.append(c)});
+ var L=$('recl');L.textContent='';if(!d.moves.length)L.append(el('li','no',d.reading?'Printing the receipt…':'Nothing on it yet. The first buyback prints here.'));
+ d.moves.forEach(function(m){var k=K[m.kind],li=el('li'),a=el('a',m.kind);a.href='https://solscan.io/tx/'+m.sig;a.target='_blank';a.rel='noopener';var e=el('em','',k[0]);e.setAttribute('aria-hidden','true');
+  a.append(e,el('b','',k[1]),el('i','',k[2]+full(m.amount)),el('small','',when(m.time)+(d.wallets.length>1?', '+m.wallet.replace(/ wallet$/i,''):'')),el('small','',m.pay?'for '+pay(m.pay.amount)+' '+m.pay.symbol:m.peer?(m.kind==='out'?'to ':'from ')+m.peer:''));
+  if(known&&!known[m.sig]&&!first)li.className='new';li.append(a);L.append(li)});
+ if(d.more)L.append(el('li','no','And '+full(d.more)+' older ones on Solscan'));
+ var T=$('rett');T.textContent='';line(T,'Total bought',full(d.bought));line(T,'Buybacks',full(d.buys));var sp=Object.keys(d.spent);if(sp.length)line(T,'Paid',sp.map(function(s){return pay(d.spent[s])+' '+s}).join(' + '));line(T,'Sold',full(d.sold));
+ if(d.reading)line(T,'Still reading older moves',full(d.reading));
+ fade();known={};d.moves.forEach(function(m){known[m.sig]=1});first=false;$('bbLive').classList.remove('off');$('bbLive').lastChild.textContent='Live';
+ clearTimeout(rt);if(d.reading)rt=setTimeout(poll,32000)}
+function fade(){var l=$('recl');l.classList.toggle('all',l.scrollTop+l.clientHeight>=l.scrollHeight-4)}$('recl').addEventListener('scroll',fade,{passive:true});
+function poll(){if(document.hidden)return;fetch('/api/buybacks',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){if(known){$('bbLive').classList.add('off');$('bbLive').lastChild.textContent='Last known'}clearTimeout(rt);rt=setTimeout(poll,9000)})}
+poll();setInterval(poll,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
+})()</script>
+
+<style>
 #memes{padding-top:0}
 .wall{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
 .wall button{display:block;width:100%;padding:0;border:var(--line) solid var(--ink);background:#fff;cursor:pointer;aspect-ratio:13/15;position:relative;overflow:hidden;transition:box-shadow .15s,transform .15s}
@@ -620,7 +723,7 @@ $('sendm').addEventListener('submit',function(e){e.preventDefault();if(!blob||bu
 @media(max-width:1000px){.ord{grid-template-columns:1fr}}
 </style>
 <section id="buy" class="wrap" aria-labelledby="h-buy">
-  <div class="head"><span class="tab" aria-hidden="true">第七話</span><div><h2 id="h-buy">Join the crew</h2><p>Four panels, then you're in.</p></div><span class="no" aria-hidden="true">P.07</span></div>
+  <div class="head"><span class="tab" aria-hidden="true">第八話</span><div><h2 id="h-buy">Join the crew</h2><p>Four panels, then you're in.</p></div><span class="no" aria-hidden="true">P.08</span></div>
   <div class="grid">
     <ol class="yon">
       <li><h3>Get a wallet</h3><p>Install Phantom or Solflare. Write your recovery phrase on paper and keep it offline.</p></li>
@@ -636,7 +739,7 @@ $('sendm').addEventListener('submit',function(e){e.preventDefault();if(!blob||bu
 </section>
 
 <section id="orders" class="wrap" aria-labelledby="h-ord" style="padding-top:0">
-  <div class="head"><span class="tab" aria-hidden="true">次回</span><div><h2 id="h-ord">The captain's orders</h2><p>What's done, what's next.</p></div><span class="no" aria-hidden="true">P.08</span></div>
+  <div class="head"><span class="tab" aria-hidden="true">次回</span><div><h2 id="h-ord">The captain's orders</h2><p>What's done, what's next.</p></div><span class="no" aria-hidden="true">P.09</span></div>
   <div class="grid">
     <div class="ord">
       <div><span class="st">Done</span><h3>Day one</h3><ul><li>$CATSUO launched on pump.fun</li><li>About 5% of supply locked to 2027</li><li>Trailer, banner and art</li><li>This site</li><li>First $CATSUO sent to tetsuo</li></ul></div>
@@ -698,6 +801,7 @@ footer{background:var(--ink);color:#fff;border-top:var(--line) solid var(--ink)}
       <nav class="fbox flinks" aria-label="Links">
         <h3>Links</h3>
         <ul>
+          <li><a href="cinema" data-walk>Cinema <span>All episodes</span></a></li>
           <li><a href="https://x.com/CAPTAIN_CATSUO" target="_blank" rel="noopener">X <span>@CAPTAIN_CATSUO</span></a></li>
           <li><a href="https://dexscreener.com/solana/PdLWWoGtoATNptyjCKuWn38PByaaJPvZ3pzx8aZpump" target="_blank" rel="noopener">Chart <span>Dexscreener</span></a></li>
           <li><a href="https://pump.fun/coin/PdLWWoGtoATNptyjCKuWn38PByaaJPvZ3pzx8aZpump" target="_blank" rel="noopener">Buy <span>pump.fun</span></a></li>
@@ -726,6 +830,7 @@ const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catc
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const ok=await copy(b.dataset.copy);toast(ok?'CA copied':'Copy failed. Select the address instead');if(ok){const t=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=t,1400)}}));
 
 const vid=$('vid'),snd=$('snd');
+(function(){var w=document.createElement('div');w.id='walk';document.body.appendChild(w);document.querySelectorAll('[data-walk]').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();w.classList.add('on');setTimeout(function(){location.href=a.href},300)})});addEventListener('pageshow',function(){w.classList.remove('on')})})();
 snd.addEventListener('click',async()=>{vid.muted=!vid.muted;if(!vid.muted){try{await vid.play()}catch(e){}}snd.setAttribute('aria-pressed',String(!vid.muted));snd.textContent=vid.muted?'Sound on':'Sound off'});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){vid.removeAttribute('autoplay');vid.pause()}
 else if(window.IntersectionObserver)new IntersectionObserver(e=>{if(e[0].isIntersecting){vid.play().catch(()=>{})}else if(vid.muted)vid.pause()},{rootMargin:'150px'}).observe(vid);

@@ -18,5 +18,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/cinema",
+      "destination": "/cinema.html"
+    }
   ]
 }
