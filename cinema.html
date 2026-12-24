@@ -7,10 +7,10 @@
 <meta name="description" content="Watch every Captain Catsuo episode. Hand-inked short films about one cat, one hat and his crew.">
 <meta property="og:title" content="Catsuo Cinema">
 <meta property="og:description" content="Every Captain Catsuo episode in one place. Take a seat.">
-<meta property="og:image" content="https://www.catsuo.fun/a/cine/share.jpg">
+<meta property="og:image" content="https://www.catsuo.fun/a/cine/share4.jpg">
 <meta property="og:url" content="https://www.catsuo.fun/cinema">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.catsuo.fun/a/cine/share.jpg">
+<meta name="twitter:image" content="https://www.catsuo.fun/a/cine/share4.jpg">
 <link rel="icon" href="a/hat.webp">
 <link rel="stylesheet" href="a/motion.css">
 <style>
@@ -88,6 +88,7 @@ button{font:inherit;color:inherit}
 .ep h3{font-size:clamp(20px,1.7vw,25px);margin-top:16px}.ep .t{display:block;margin-top:7px;color:var(--mute);font-size:15px;font-weight:700}.ep .d{display:block;margin-top:7px;font-size:16px;line-height:1.55;color:#dedad1}
 .next .pic{border-style:dashed;background:var(--ink) radial-gradient(circle,rgba(245,243,238,.2) 1.2px,transparent 1.6px) 0 0/8px 8px;display:grid;place-items:center}
 .next .pic b{font:400 clamp(28px,3vw,44px)/1 var(--disp);background:var(--ink);padding:12px 16px}.next{cursor:default}.next:hover .pic{transform:none}
+@media(min-width:561px){.eps li:has(.next){grid-column:1/-1;margin-top:14px}.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:24px;align-content:center}.next .pic{grid-row:1/4;aspect-ratio:auto;min-height:128px}.next h3{margin-top:0;align-self:end}.next .d{align-self:start}}
 /* news desk */
 .news{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px}
 .desk{position:relative;border:3px solid var(--paper);overflow:hidden;min-height:300px}.desk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -144,11 +145,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 <header class="top" id="hd"><div class="w"><a class="mark" href="#top">CATSUO CINEMA</a><nav aria-label="Cinema"><a href="#episodes">Episodes</a><a href="#news">Catsuo News</a></nav><a class="back" href="./">Back to catsuo.fun</a></div></header>
 <main id="top">
 <section class="hall" aria-label="Now showing">
-  <div class="room" id="room"><button class="scr" type="button" data-play="3" tabindex="-1" aria-hidden="true"><video id="scr" src="a/cine/screen3.mp4" poster="a/cine/screen3.jpg" muted loop playsinline autoplay preload="metadata"></video></button><img class="art" src="a/cine/hall-2720.webp" srcset="a/cine/hall-1500.webp 1500w,a/cine/hall-2720.webp 2720w" sizes="(max-width:760px) 205vw,130vw" alt="A small old cinema seen from the back row. The captain and his crew sit in front of a big screen" fetchpriority="high"></div>
-  <div class="bill"><div class="w"><div><span class="k">New episode</span><h1>Keep the light on</h1><p>One drawing on an empty wall, and nobody comes. The captain falls asleep thinking he's alone. He isn't.</p></div>
-  <div class="acts"><button class="btn" type="button" data-play="3"><svg aria-hidden="true"><use href="#i-play"/></svg>Play episode 3</button><button class="btn g" type="button" data-play="1">Start from episode 1</button></div></div></div>
+  <div class="room" id="room"><button class="scr" type="button" data-play="4" tabindex="-1" aria-hidden="true"><video id="scr" src="a/cine/screen4.mp4" poster="a/cine/screen4.jpg" muted loop playsinline autoplay preload="metadata"></video></button><img class="art" src="a/cine/hall-2720.webp" srcset="a/cine/hall-1500.webp 1500w,a/cine/hall-2720.webp 2720w" sizes="(max-width:760px) 205vw,130vw" alt="A small old cinema seen from the back row. The captain and his crew sit in front of a big screen" fetchpriority="high"></div>
+  <div class="bill"><div class="w"><div><span class="k">New episode</span><h1>Never fight alone</h1><p>The captain went to the movies, and the movie climbed out of the screen. He lost the fight. His hat didn't.</p></div>
+  <div class="acts"><button class="btn" type="button" data-play="4"><svg aria-hidden="true"><use href="#i-play"/></svg>Play episode 4</button><button class="btn g" type="button" data-play="1">Start from episode 1</button></div></div></div>
 </section>
-<section class="row w" id="episodes" aria-labelledby="h-e"><div class="rh"><h2 id="h-e">The captain's story</h2><p>Three episodes so far. No words, all ink.</p></div><ol class="eps" id="eps"></ol></section>
+<section class="row w" id="episodes" aria-labelledby="h-e"><div class="rh"><h2 id="h-e">The captain's story</h2><p>Four episodes so far. No words, all ink.</p></div><ol class="eps" id="eps"></ol></section>
 <section class="row w" id="news" aria-labelledby="h-n"><div class="rh"><h2 id="h-n">Catsuo News</h2><p>The captain reads the headlines. He writes them too.</p></div>
   <div class="news"><div class="desk"><img src="a/tv/desk.jpg" loading="lazy" decoding="async" alt="The captain at his news desk in front of a wall of old televisions"><span>On air</span></div><ul class="lines" id="lines"></ul></div></section>
 <section class="reel" aria-labelledby="h-r"><img src="a/cine/booth.webp" loading="lazy" decoding="async" alt="The captain cranking an old film projector with film between his teeth, the kitten beside him wrapped in film"><div class="tx w"><h2 id="h-r">He's not done yet.</h2><p>New episodes go up on X first, then they move in here.</p><a class="btn" href="https://x.com/CAPTAIN_CATSUO" target="_blank" rel="noopener">Follow on X</a></div></section>
@@ -166,7 +167,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 var EPS=[
 {n:1,t:'The captain wakes up',s:34,d:"Everyone is waiting in the dark. He's asleep upside down. One jump through the window, and the whole crew follows him to the top of the city.",alt:'The captain on top of a stone tower in front of a huge moon, crew all over the rooftops below'},
 {n:2,t:'The morning run',s:34,d:'Coffee, a letter and a very heavy bag. The captain and his crew take the rooftops to deliver it.',alt:'The captain and six small cats with sacks over their shoulders, looking at the city at sunrise'},
-{n:3,t:'Keep the light on',s:48,d:"The longest night in the workshop. The captain falls asleep at his desk, and somebody opens the door.",alt:'The captain puts his hat on a tiny laughing kitten'}];
+{n:3,t:'Keep the light on',s:48,d:"The longest night in the workshop. The captain falls asleep at his desk, and somebody opens the door.",alt:'The captain puts his hat on a tiny laughing kitten'},
+{n:4,t:'Never fight alone',s:102,d:"A monster dog tears through the cinema screen and throws the captain across the room. Then his hat wakes up.",alt:'A giant black cat with a captain hat and red rope faces a monster dog with a skull head'}];
 var NEWS=[
 {t:"Another delivery landed",k:"Tonight",f:'a/tv/v/1.mp4',subs:[[0, 2.0, "This is Catsuo News."], [2.06, 3.95, "I'm the captain."], [4.0, 7.2, "Tonight: another delivery landed in the boss's bag."], [7.26, 9.6, "The mailman says his paws hurt."], [9.64, 11.1, "I am the mailman."]]},
 {t:"The stash is open",k:"Breaking news",f:'a/tv/v/2.mp4',subs:[[0, 2.9, "Breaking news."], [2.96, 7.9, "The captain's stash is open for business."], [7.96, 11.7, "BROK and SOL, in the vault."], [11.76, 14.0, "Nothing leaves without a stamp."]],end:14.2},
@@ -182,7 +184,7 @@ var $=function(i){return document.getElementById(i)},v=$('v'),pl=$('pl'),sk=$('s
 var mm=function(s){s=Math.max(0,s|0);return (s/60|0)+':'+('0'+s%60).slice(-2)},ic=function(b,n){b.querySelector('use').setAttribute('href','#i-'+n)};
 var hov=matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* rows */
-function cards(){var o=store.get(),h='';EPS.forEach(function(e){var p=o[e.n]||0,done=p>=1;h+='<li><button class="ep" type="button" data-play="'+e.n+'" aria-label="Play episode '+e.n+', '+e.t+'"><span class="pic" style="display:block"><img src="a/cine/k'+e.n+'.webp" alt="'+e.alt+'" loading="lazy" decoding="async"><span class="n">'+e.n+'</span>'+(done?'<svg class="paw" role="img" aria-label="Watched"><use href="#i-paw"/></svg>':'')+(p>0&&!done?'<span class="bar"><i style="width:'+(p*100)+'%"></i></span>':'')+'<span class="go"><svg aria-hidden="true"><use href="#i-play"/></svg></span></span><h3>'+e.t+'</h3><span class="t">'+e.s+' seconds'+(done?', watched':p>0?', '+mm(e.s*(1-p))+' left':'')+'</span><span class="d">'+e.d+'</span></button></li>'});
+function cards(){var o=store.get(),h='';EPS.forEach(function(e){var p=o[e.n]||0,done=p>=1;h+='<li><button class="ep" type="button" data-play="'+e.n+'" aria-label="Play episode '+e.n+', '+e.t+'"><span class="pic" style="display:block"><img src="a/cine/k'+e.n+'.webp" alt="'+e.alt+'" loading="lazy" decoding="async"><span class="n">'+e.n+'</span>'+(done?'<svg class="paw" role="img" aria-label="Watched"><use href="#i-paw"/></svg>':'')+(p>0&&!done?'<span class="bar"><i style="width:'+(p*100)+'%"></i></span>':'')+'<span class="go"><svg aria-hidden="true"><use href="#i-play"/></svg></span></span><h3>'+e.t+'</h3><span class="t">'+(e.s<60?e.s+' seconds':Math.floor(e.s/60)+' min '+e.s%60+' seconds')+(done?', watched':p>0?', '+mm(e.s*(1-p))+' left':'')+'</span><span class="d">'+e.d+'</span></button></li>'});
 h+='<li><div class="ep next"><div class="pic"><b lang="ja">つづく</b></div><h3>Episode '+(EPS.length+1)+'</h3><span class="t">To be continued</span><span class="d">The captain is still working on this one. Don\'t ask him when.</span></div></li>';$('eps').innerHTML=h}
 cards();
 $('lines').innerHTML=NEWS.map(function(e,i){return '<li><button type="button" data-news="'+i+'"><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>'+e.t+'</b><small>'+e.k+'</small></span></button></li>'}).join('');
