@@ -198,7 +198,7 @@ section{padding-block:var(--sec)}
 
 <style>
 #shorts{padding-top:0}
-@media(max-width:1439px){#cnn{transition:opacity .25s,visibility .25s}.sh-on #cnn{opacity:0!important;visibility:hidden!important;pointer-events:none}}
+@media(max-width:1680px){#cnn{transition:opacity .25s,visibility .25s}.sh-on #cnn{opacity:0!important;visibility:hidden!important;pointer-events:none}}
 @media(min-width:1001px){#shorts .grid{grid-template-rows:auto auto 1fr}}
 .sp{grid-column:1/6;grid-row:1/4;display:grid;place-items:center;padding:var(--s5) var(--s4)}
 .tel{position:relative;width:min(100%,360px);aspect-ratio:360/623;background:#000;border:11px solid var(--ink);border-radius:46px;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink),12px 14px 0 6px var(--ink);overflow:hidden}
@@ -209,10 +209,18 @@ section{padding-block:var(--sec)}
 .tel .more b{font:400 27px/1.12 var(--disp);margin-bottom:var(--s1)}
 .tel .more .btn{--b:#fff;--c:var(--ink);--h:var(--seal);--hc:#fff;background:#fff;color:var(--ink);border-color:#fff;padding:0 12px}
 .tel .again{min-height:44px;border:0;background:none;color:#fff;font:700 15px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.ser{grid-column:6/13;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s1) var(--s3);padding-bottom:var(--s2);border-bottom:var(--line) solid var(--ink)}
+.ser{grid-column:6/13;display:flex;flex-wrap:wrap;align-items:center;min-height:62px;justify-content:space-between;gap:var(--s1) var(--s3);padding-bottom:var(--s2);border-bottom:var(--line) solid var(--ink)}
 .ser h3{line-height:1.1;font-size:clamp(21px,2.2vw,28px)}
 .ser span{font:700 15px/1.3 var(--body);color:var(--grey)}
-.parts{grid-column:6/13;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.parts{grid-column:6/13;min-width:0;list-style:none;padding:5px;margin:-5px;display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:5px;overscroll-behavior-x:contain;scrollbar-width:none}
+.parts::-webkit-scrollbar{display:none}
+.parts li{flex:0 0 calc((100% - 2*var(--g))/3);scroll-snap-align:start}
+.arr{display:flex;gap:var(--s1);margin-left:auto}
+.arr[hidden]{display:none}
+.arr button{width:46px;height:46px;border:var(--line) solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.arr button:hover{background:var(--seal)}
+.arr button:disabled{background:transparent;color:var(--ink);opacity:.35;cursor:default}
+.arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:square}
 .parts button{position:relative;display:block;width:100%;padding:0;border:var(--line) solid var(--ink);background:#000;cursor:pointer;aspect-ratio:4/5;overflow:hidden}
 .parts img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:opacity .2s}
 .parts button[aria-pressed=false] img{opacity:.55}
@@ -230,34 +238,56 @@ section{padding-block:var(--sec)}
 .now .fol{font-size:15px;color:var(--ink);margin:0}
 .now .fol a{font-weight:700}
 @media(max-width:1000px){.sp,.ser,.parts,.now{grid-column:1/-1;grid-row:auto}.ser{order:1}.parts{order:2}.sp{order:3}.now{order:4}}
-@media(max-width:520px){.sp{padding:var(--s4) var(--s3)}.tel{width:min(100%,290px)}.parts{gap:8px}.parts .pn{font-size:11px;padding:7px 8px}.now{padding:var(--s3)}.now .go .btn{flex:1 1 100%}}
+@media(max-width:520px){.sp{padding:var(--s4) var(--s3)}.tel{width:min(100%,290px)}#shorts .parts{gap:8px}.parts li{flex-basis:40%}.parts .pn{font-size:11px;padding:7px 8px}.now{padding:var(--s3)}.now .go .btn{flex:1 1 100%}}
 </style>
 <section id="shorts" class="wrap" aria-labelledby="h-sh">
-  <div class="head"><span class="tab" aria-hidden="true">速報</span><div><h2 id="h-sh">On the captain's phone</h2><p>What we post on TikTok and Instagram, part by part. Try it here, then watch the whole thing over there.</p></div><span class="no" aria-hidden="true">Just in</span></div>
+  <div class="head"><span class="tab" aria-hidden="true">速報</span><div><h2 id="h-sh">On the captain's phone</h2><p>What we post on TikTok and Instagram, newest first. Try it here, then watch the whole thing over there.</p></div><span class="no" aria-hidden="true">Just in</span></div>
   <div class="grid">
     <div class="panel sp tone"><div class="tel" id="tel"><video id="shv" muted playsinline preload="none"></video><div class="more"><b>Want to see the rest?</b><a class="btn" id="mtt" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn" id="mig" target="_blank" rel="noopener">Watch on Instagram</a><button class="again" type="button" id="shr">Play it again</button></div></div></div>
-    <div class="ser"><h3 id="sht"></h3><span id="shn"></span></div>
+    <div class="ser"><h3>Latest posts</h3><div class="arr" id="arr" hidden><button type="button" aria-label="Newer posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Older posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
     <ul class="parts" id="shl"></ul>
     <div class="now" aria-live="polite"><div><h4 id="shh"></h4><p id="shp"></p></div><div class="go"><a class="btn" id="ntt" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn ghost" id="nig" target="_blank" rel="noopener">Watch on Instagram</a></div><p class="fol">Follow him so you don't miss the next part: <a href="https://www.tiktok.com/@captain.catsuo" target="_blank" rel="noopener">TikTok</a> and <a href="https://www.instagram.com/captain.catsuo/" target="_blank" rel="noopener">Instagram</a>.</p></div>
   </div>
 </section>
 <script>(function(){
-// one entry per series, newest first. A part without links shows as "Next up".
-var SERIES=[{t:'Captain vs the Christmas tree',parts:[
-{f:'xmas-1',h:'Why your cat attacks the Christmas tree',p:'He had one job. Don\'t touch the red ball.',tt:'7723266496306089229',ig:'DhYMxQ9I9r_'},
-{f:'xmas-2',h:'What your cat fights while you sleep',p:'The tree put him to sleep. It forgot about the hat.',tt:'7723334434795064590',ig:'DhYlgQox0DV'},
-{f:'xmas-3',h:'Why you found the tree on the floor'}]}];
-var $=function(i){return document.getElementById(i)},S=SERIES[0],v=$('shv'),tel=$('tel'),cur=-1,seen=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var out=S.parts.filter(function(p){return p.tt}).length;
-$('sht').textContent=S.t;$('shn').textContent=out<S.parts.length?out+' of '+S.parts.length+' parts out':'All '+out+' parts are out';
-var btns=S.parts.map(function(p,i){var li=document.createElement('li'),b=document.createElement('button'),m=document.createElement('img'),s=document.createElement('span');b.type='button';m.src='a/social/'+p.f+'.webp';m.alt='';m.loading='lazy';m.decoding='async';s.className='pn';s.textContent=p.tt?'Part '+(i+1):'Next up';b.setAttribute('aria-label','Part '+(i+1)+', '+p.h+(p.tt?'':', not out yet'));b.setAttribute('aria-pressed','false');b.disabled=!p.tt;b.append(m,s);b.addEventListener('click',function(){pick(i);play()});li.appendChild(b);$('shl').appendChild(li);return b});
-function pick(i){cur=i;var p=S.parts[i];btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});tel.classList.remove('done');v.poster='a/social/'+p.f+'.webp';v.src='a/social/'+p.f+'.mp4';v.setAttribute('aria-label','Teaser of part '+(i+1)+', '+p.h);$('shh').textContent='Part '+(i+1)+': '+p.h;$('shp').textContent=p.p;
-var t='https://www.tiktok.com/@captain.catsuo/video/'+p.tt,g='https://www.instagram.com/reel/'+p.ig+'/';$('mtt').href=$('ntt').href=t;$('mig').href=$('nig').href=g}
-function play(){tel.classList.remove('done');v.muted=true;var q=v.play();if(q)q.catch(function(){})}
-v.addEventListener('ended',function(){tel.classList.add('done')});
-$('shr').addEventListener('click',function(){v.currentTime=0;play()});
-pick(out-1);
-if('IntersectionObserver'in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!calm&&!tel.classList.contains('done'))play();else if(calm&&!seen)tel.classList.add('done');seen=true}else v.pause();document.documentElement.classList.toggle('sh-on',e[0].isIntersecting)},{threshold:.4}).observe(tel);
+// New Instagram posts arrive by themselves through /api/social. These are the ones with their own teaser and TikTok link.
+// ig = the code in the Instagram link. An entry with soon:true shows as "Next up" until a post with "part 3" in its caption appears.
+var OURS=[
+{soon:true,part:3,f:'xmas-3',h:'Why you found the tree on the floor',until:Date.UTC(2026,11,29)},
+{part:2,f:'xmas-2',h:'What your cat fights while you sleep',p:'The tree put him to sleep. It forgot about the hat.',tt:'7723334434795064590',ig:'DhYlgQox0DV',time:Date.UTC(2026,11,25,20)},
+{part:1,f:'xmas-1',h:'Why your cat attacks the Christmas tree',p:'He had one job. Don\'t touch the red ball.',tt:'7723266496306089229',ig:'DhYMxQ9I9r_',time:Date.UTC(2026,11,25,15)}];
+var TT='https://www.tiktok.com/@captain.catsuo',TEASER=10;
+var $=function(i){return document.getElementById(i)},v=$('shv'),tel=$('tel'),row=$('shl'),arr=$('arr'),ab=arr.children,items=[],btns=[],cur=null,touched=false,near=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var day=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'});
+OURS.forEach(function(o){o.img='a/social/'+o.f+'.webp';if(!o.soon){o.vid='a/social/'+o.f+'.mp4';o.link='https://www.instagram.com/reel/'+o.ig+'/'}});
+items=OURS.filter(function(o){return!(o.soon&&Date.now()>o.until)});
+function label(p){return p.tag||(p.soon?'Next up':p.part?'Part '+p.part:day.format(p.time))}
+function draw(){items.sort(function(a,b){return(b.soon?1:0)-(a.soon?1:0)||b.time-a.time});
+btns=items.map(function(p){var b=document.createElement('button'),m=document.createElement('img'),s=document.createElement('span');b.type='button';m.src=p.img;m.alt='';m.loading='lazy';m.decoding='async';s.className='pn';s.textContent=label(p);b.setAttribute('aria-label',label(p)+', '+p.h+(p.soon?', not out yet':''));b.disabled=!!p.soon;b.append(m,s);b.addEventListener('click',function(){touched=true;pick(p);play()});return b});
+row.replaceChildren.apply(row,btns.map(function(b){var li=document.createElement('li');li.appendChild(b);return li}));mark();ends()}
+function mark(){btns.forEach(function(b,i){b.setAttribute('aria-pressed',items[i]===cur)})}
+function pick(p){cur=p;mark();tel.classList.remove('done');v.poster=p.img;if(p.vid)v.src=p.vid;else{v.removeAttribute('src');v.load()}
+var name=(p.part&&!/\bpart\s*\d/i.test(p.h)?'Part '+p.part+': ':'')+p.h;v.setAttribute('aria-label','Teaser of '+name);$('shh').textContent=name;$('shp').textContent=p.p||'';
+$('mtt').href=$('ntt').href=p.tt?TT+'/video/'+p.tt:TT;$('mtt').textContent=$('ntt').textContent=p.tt?'Watch on TikTok':'More on TikTok';$('mig').href=$('nig').href=p.link;$('mig').textContent=$('nig').textContent=p.vid||p.moving?'Watch on Instagram':'See it on Instagram'}
+function play(){tel.classList.remove('done');if(!cur.vid){if(cur.moving)tel.classList.add('done');return}v.muted=true;var q=v.play();if(q)q.catch(function(){})}
+function done(){v.pause();tel.classList.add('done')}
+v.addEventListener('ended',done);v.addEventListener('error',function(){if(cur.vid)done()});
+v.addEventListener('timeupdate',function(){if(!cur.f&&v.currentTime>=TEASER)done()});
+$('shr').addEventListener('click',function(){if(cur.vid)v.currentTime=0;play()});
+function ends(){var max=row.scrollWidth-row.clientWidth;arr.hidden=max<8;ab[0].disabled=row.scrollLeft<8;ab[1].disabled=row.scrollLeft>max-8}
+function slide(d){row.scrollBy({left:d*row.clientWidth*.7,behavior:calm?'auto':'smooth'})}
+ab[0].addEventListener('click',function(){slide(-1)});ab[1].addEventListener('click',function(){slide(1)});
+row.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);
+function newest(){return items.filter(function(p){return!p.soon})[0]}
+draw();pick(newest());
+fetch('/api/social').then(function(r){return r.json()}).then(function(j){if(!j.posts||!j.posts.length)return;
+j.posts.forEach(function(q){var code=(/\/(?:reel|p|tv)\/([^\/?]+)/.exec(q.link)||[])[1],o=items.filter(function(p){return p.ig&&p.ig===code})[0];
+if(o){o.time=q.time;return}
+var wait=items.filter(function(p){return p.soon&&(q.part===p.part||/\b(last|final) part\b/i.test(q.title+" "+q.text))})[0];
+if(wait){wait.soon=false;wait.f=null;wait.p=q.text;wait.vid=q.video;wait.moving=q.moving;wait.link=q.link;wait.ig=code;wait.time=q.time;return}
+items.push({img:q.img||'/api/social?cover='+q.id,h:q.title,p:q.text,part:q.part,vid:q.video,moving:q.moving,link:q.link,ig:code,time:q.time,tag:q.tag})});
+draw();if(!touched){var n=newest();if(n!==cur){pick(n);if(near&&!calm)play()}}}).catch(function(){});
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){near=e[0].isIntersecting;if(near){if(!calm&&!tel.classList.contains('done'))play();else if(calm&&!v.currentTime)tel.classList.add('done')}else v.pause();document.documentElement.classList.toggle('sh-on',near)},{threshold:.4}).observe(tel);
 })();</script>
 
 
