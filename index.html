@@ -231,14 +231,14 @@ section{padding-block:var(--sec)}
 .parts button[disabled]{cursor:default}
 .parts button[disabled] img{opacity:.28;filter:grayscale(1)}
 .parts button[disabled] .pn{background:#fff;color:var(--ink)}
-.now{grid-column:6/13;display:grid;gap:var(--s3);align-content:space-between;border:var(--line) solid var(--ink);background:#fff;padding:var(--s4)}
-.now h4{margin:0;font:400 clamp(20px,2vw,25px)/1.15 var(--disp);text-wrap:balance}
-.now p{font-size:16px;color:var(--grey);margin-top:var(--s1)}
-.now .go{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.now .fol{font-size:15px;color:var(--ink);margin:0}
-.now .fol a{font-weight:700}
-@media(max-width:1000px){.sp,.ser,.parts,.now{grid-column:1/-1;grid-row:auto}.ser{order:1}.parts{order:2}.sp{order:3}.now{order:4}}
-@media(max-width:520px){.sp{padding:var(--s4) var(--s3)}.tel{width:min(100%,290px)}#shorts .parts{gap:8px}.parts li{flex-basis:40%}.parts .pn{font-size:11px;padding:7px 8px}.now{padding:var(--s3)}.now .go .btn{flex:1 1 100%}}
+#shorts .now{grid-column:6/13;display:grid;gap:var(--s3);align-content:space-between;border:var(--line) solid var(--ink);background:#fff;padding:var(--s4)}
+#shorts .now h4{margin:0;font:400 clamp(20px,2vw,25px)/1.15 var(--disp);text-wrap:balance}
+#shorts .now p{font-size:16px;color:var(--grey);margin-top:var(--s1)}
+#shorts .now .go{display:flex;flex-wrap:wrap;gap:var(--s2)}
+#shorts .now .fol{font-size:15px;color:var(--ink);margin:0}
+#shorts .now .fol a{font-weight:700}
+@media(max-width:1000px){.sp,.ser,.parts,#shorts .now{grid-column:1/-1;grid-row:auto}.ser{order:1}.parts{order:2}.sp{order:3}#shorts .now{order:4}}
+@media(max-width:520px){.sp{padding:var(--s4) var(--s3)}.tel{width:min(100%,290px)}#shorts .parts{gap:8px}.parts li{flex-basis:40%}.parts .pn{font-size:11px;padding:7px 8px}#shorts .now{padding:var(--s3)}#shorts .now .go .btn{flex:1 1 100%}}
 </style>
 <section id="shorts" class="wrap" aria-labelledby="h-sh">
   <div class="head"><span class="tab" aria-hidden="true">速報</span><div><h2 id="h-sh">On the captain's phone</h2><p>What we post on TikTok and Instagram, newest first. Try it here, then watch the whole thing over there.</p></div><span class="no" aria-hidden="true">Just in</span></div>
